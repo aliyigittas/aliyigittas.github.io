@@ -1,14 +1,13 @@
-import React from 'react';
-import logo from './logo.svg';
 
 function App() {
+
   return (
-    <div className="items-center w-screen h-screen justify-center flex">
-      <div className='bg-white w-screen h-screen flex items-center justify-center'>
-        <p>This website is in development</p>
+    <>
+      <div className="flex flex-col items-center justify-center h-screen bg-gray-900">
+        <h1 className="text-4xl font-bold text-white">This website is under construction</h1>
       </div>
-    </div>
-  );
+    </>
+  )
 }
 
-export default App;
+export default App
