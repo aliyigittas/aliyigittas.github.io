@@ -1,0 +1,29 @@
+{
+  "name": "Ali Taş",
+  "title": "Computer Engineer",
+  "location": "İstanbul, Türkiye",
+  "description": "A computer engineering student at Kadir Has University. Interested in full-stack development, mobile apps, and emerging technologies.",
+  "image": "src/assets/profile.jpg",
+  "socials": [
+    {
+      "name": "GitHub",
+      "link": "https://github.com/aliyigittas",
+      "icon": "src/assets/socials/github.svg"
+    },
+    {
+      "name": "LinkedIn",
+      "link": "https://linkedin.com/in/aliygttas",
+      "icon": "src/assets/socials/linkedin.svg"
+    },
+    {
+      "name": "Instagram",
+      "link": "https://instagram.com/aliyigit_tas",
+      "icon": "src/assets/socials/instagram.svg"
+    },
+    {
+      "name": "X",
+      "link": "https://x.com/aliyigittas",
+      "icon": "src/assets/socials/twitter.svg"
+    }
+  ]
+}

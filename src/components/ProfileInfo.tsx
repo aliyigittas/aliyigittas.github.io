@@ -1,0 +1,84 @@
+import { motion } from "framer-motion";
+import profile from "../data/profile.json";
+
+function ProfileInfo() {
+  return (
+    <section className="flex flex-col items-center text-center justify-center h-screen pb-16">
+      <div className="relative">
+        <motion.img
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6 }}
+          src={profile.image}
+          alt={profile.name}
+          className="w-44 h-44 rounded-full mb-6"
+        />
+        <div
+          className="absolute top-0 left-0 w-full h-full flex items-end justify-end"
+        >
+          <motion.p 
+          initial={{ rotate: 0 }}
+          animate={{
+            rotate: [0, 14, -8, 14, -4, 10, 0, 0],
+          }}
+          transition={{
+            duration: 2.5,
+            repeat: Infinity,
+            ease: "linear",
+            times: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 1],
+          }}
+          className="text-5xl justify-end items-end flex mb-8">
+            👋
+          </motion.p>
+        </div>
+      </div>
+
+      <motion.h2
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2 }}
+        className="text-6xl font-mono"
+      >
+        Hi, I am <span className="text-blue-500">{profile.name}</span>!
+      </motion.h2>
+
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2 }}
+      >
+        <p className="max-w-xl mt-4 text-gray-700 dark:text-gray-300">
+          {profile.description}
+        </p>
+        <p className="max-w-xl mt-4 text-gray-700 dark:text-gray-300">
+          {profile.location}
+        </p>
+      </motion.div>
+      {/* Socials */}
+      <motion.div
+        initial={{ opacity: 0, x: -20 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ delay: 0.4 }}
+      >
+        <div className="mt-6 flex flex-row gap-2">
+          {profile.socials.map((social) => (
+            <a
+              href={social.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded text-black dark:text-white"
+            >
+              <img
+                src={social.icon}
+                alt={social.name}
+                className="w-6 h-6 dark:invert"
+              />
+            </a>
+          ))}
+        </div>
+      </motion.div>
+    </section>
+  );
+}
+
+export default ProfileInfo;

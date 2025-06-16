@@ -1,0 +1,168 @@
+[
+    {
+        "name": "Programming Languages",
+        "content": [
+            {
+                "name": "C",
+                "icon": "src/assets/technologies/c.svg"
+            },            
+            {
+                "name": "C++",
+                "icon": "src/assets/technologies/cpp.svg"
+            },
+            {
+                "name": "C#",
+                "icon": "src/assets/technologies/csharp.svg"
+            },
+            {
+                "name": "Python",
+                "icon": "src/assets/technologies/python.svg"
+            },
+            {
+                "name": "JavaScript",
+                "icon": "src/assets/technologies/javascript.svg"
+            },
+            {
+                "name": "TypeScript",
+                "icon": "src/assets/technologies/typescript.svg"
+            },
+            {
+                "name": "PHP",
+                "icon": "src/assets/technologies/php.svg"
+            },
+            {
+                "name": "Kotlin",
+                "icon": "src/assets/technologies/kotlin.svg"
+            },
+            {
+                "name": "Dart",
+                "icon": "src/assets/technologies/dart.svg"
+            },
+            {
+                "name": "Java",
+                "icon": "src/assets/technologies/java.svg"
+            }
+        ]
+    },
+    {
+        "name": "Frameworks",
+        "content": [
+            {
+                "name": "React",
+                "icon": "src/assets/technologies/reactjs.svg"
+            },
+            {
+                "name": "Vite",
+                "icon": "src/assets/technologies/vite.svg"
+            },
+            {
+                "name": "TailwindCSS",
+                "icon": "src/assets/technologies/tailwindcss.svg"
+            },
+            {
+                "name": "Flutter",
+                "icon": "src/assets/technologies/flutter.svg"
+            },
+            {
+                "name": "JavaFX",
+                "icon": "src/assets/technologies/javafx.svg"
+            },
+            {
+                "name": "Express.js",
+                "icon": "src/assets/technologies/expressjs.svg"
+            },
+            {
+                "name": "Spring Boot",
+                "icon": "src/assets/technologies/springboot.svg"
+            },
+            {
+                "name": "Jetpack Compose",
+                "icon": "src/assets/technologies/jetpackcompose.svg"
+            }
+        ]
+    },
+    {
+        "name": "Databases",
+        "content": [
+            {
+                "name": "SQL Server",
+                "icon": "src/assets/technologies/mssql.svg"
+            },
+            {
+                "name": "MySQL",
+                "icon": "src/assets/technologies/mysql.svg"
+            },
+            {
+                "name": "SQLite",
+                "icon": "src/assets/technologies/sqlite.svg"
+            },
+            {
+                "name": "Firebase",
+                "icon": "src/assets/technologies/firebase.svg"
+            }
+        ]
+    },
+    {
+        "name": "Tools",
+        "content": [
+            {
+                "name": "Docker",
+                "icon": "src/assets/technologies/docker.svg"
+            },
+            {
+                "name": "Docker Compose",
+                "icon": "src/assets/technologies/docker.svg"
+            },
+            {
+                "name": "Git",
+                "icon": "src/assets/technologies/git.svg"
+            },
+            {
+                "name": "Postman",
+                "icon": "src/assets/technologies/postman.svg"
+            },
+            {
+                "name": "Figma",
+                "icon": "src/assets/technologies/figma.svg"
+            },
+            {
+                "name": "Swagger",
+                "icon": "src/assets/technologies/swagger.svg"
+            },
+            {
+                "name": "Bash",
+                "icon": "src/assets/technologies/bash.svg"
+            },
+            {
+                "name": "Wireshark",
+                "icon": "src/assets/technologies/wireshark.svg"
+            },
+            {
+                "name": "Trello",
+                "icon": "src/assets/technologies/trello.svg"
+            }
+        ]
+    },
+    {
+        "name": "Operating Systems",
+        "content": [
+            
+            {
+                "name": "macOS",
+                "icon": "src/assets/technologies/macos.svg"
+            },
+            {
+                "name": "Windows",
+                "icon": "src/assets/technologies/windows.svg"
+            },
+            {
+                "name": "Ubuntu",
+                "icon": "src/assets/technologies/ubuntu.svg"
+            },
+            {
+                "name": "Home Assistant",
+                "icon": "src/assets/technologies/homeassistant.svg"
+            }
+        ]
+    }
+]
