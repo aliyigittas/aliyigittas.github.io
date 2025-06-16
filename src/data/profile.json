@@ -3,27 +3,27 @@
   "title": "Computer Engineer",
   "location": "İstanbul, Türkiye",
   "description": "A computer engineering student at Kadir Has University. Interested in full-stack development, mobile apps, and emerging technologies.",
-  "image": "public/profile.jpg",
+  "image": "/profile.jpg",
   "socials": [
     {
       "name": "GitHub",
       "link": "https://github.com/aliyigittas",
-      "icon": "public/socials/github.svg"
+      "icon": "/socials/github.svg"
     },
     {
       "name": "LinkedIn",
       "link": "https://linkedin.com/in/aliygttas",
-      "icon": "public/socials/linkedin.svg"
+      "icon": "/socials/linkedin.svg"
     },
     {
       "name": "Instagram",
       "link": "https://instagram.com/aliyigit_tas",
-      "icon": "public/socials/instagram.svg"
+      "icon": "/socials/instagram.svg"
     },
     {
       "name": "X",
       "link": "https://x.com/aliyigittas",
-      "icon": "public/socials/twitter.svg"
+      "icon": "/socials/twitter.svg"
     }
   ]
 }

@@ -3,7 +3,7 @@
       "title": "Software Development Intern",
       "link": "https://www.bordatech.com/",
       "company": "Borda Teknoloji Bilişim Aş.",
-      "companyIcon": "public/companies/borda.png",
+      "companyIcon": "/companies/borda.png",
       "location": "İstanbul, Türkiye",
       "period": "June 2024 - September 2024",
       "description": [
@@ -11,26 +11,26 @@
         "Worked on a chatbot that can answer questions about Quattro (Borda's product) and can make some tasks for the user."
       ],
       "technologies": [
-        { "name": "React", "icon": "public/technologies/reactjs.svg" },
-        { "name": "TypeScript", "icon": "public/technologies/typescript.svg" },
-        { "name": "Vite", "icon": "public/technologies/vite.svg" },
-        { "name": "Flutter", "icon": "public/technologies/flutter.svg" },
-        { "name": "Dart", "icon": "public/technologies/dart.svg" },
-        { "name": "TailwindCSS", "icon": "public/technologies/tailwindcss.svg" },
-        { "name": ".NET", "icon": "public/technologies/dotnet.svg" },
-        { "name": "C#", "icon": "public/technologies/csharp.svg" },
-        { "name": "FastAPI", "icon": "public/technologies/fastapi.svg" },
-        { "name": "Python", "icon": "public/technologies/python.svg" },
-        { "name": "PostgreSQL", "icon": "public/technologies/postgresql.svg" },
-        { "name": "Docker", "icon": "public/technologies/docker.svg" },
-        { "name": "Docker Compose", "icon": "public/technologies/docker.svg" }
+        { "name": "React", "icon": "/technologies/reactjs.svg" },
+        { "name": "TypeScript", "icon": "/technologies/typescript.svg" },
+        { "name": "Vite", "icon": "/technologies/vite.svg" },
+        { "name": "Flutter", "icon": "/technologies/flutter.svg" },
+        { "name": "Dart", "icon": "/technologies/dart.svg" },
+        { "name": "TailwindCSS", "icon": "/technologies/tailwindcss.svg" },
+        { "name": ".NET", "icon": "/technologies/dotnet.svg" },
+        { "name": "C#", "icon": "/technologies/csharp.svg" },
+        { "name": "FastAPI", "icon": "/technologies/fastapi.svg" },
+        { "name": "Python", "icon": "/technologies/python.svg" },
+        { "name": "PostgreSQL", "icon": "/technologies/postgresql.svg" },
+        { "name": "Docker", "icon": "/technologies/docker.svg" },
+        { "name": "Docker Compose", "icon": "/technologies/docker.svg" }
       ]
     },
     {
       "title": "Teaching Assistant",
       "link": "https://www.khas.edu.tr/",
       "company": "Kadir Has University",
-      "companyIcon": "public/companies/khas.png",
+      "companyIcon": "/companies/khas.png",
       "location": "İstanbul, Türkiye",
       "period": "October 2023 - July 2024",
       "description": [
@@ -38,14 +38,14 @@
         "Data Structures & Algorithms (2023 - 2024 Spring)"
       ],
       "technologies": [
-        { "name": "C++", "icon": "public/technologies/cpp.svg" }
+        { "name": "C++", "icon": "/technologies/cpp.svg" }
       ]
     },
     {
       "title": "Software Engineering Intern",
       "link": "https://www.veribase.com/",
       "company": "Veribilim Yazılım Bilgisayar San. Tic. Ltd.",
-      "companyIcon": "public/companies/veribase.png",
+      "companyIcon": "/companies/veribase.png",
       "location": "İstanbul, Türkiye",
       "period": "July 2023 - August 2023",
       "description": [
@@ -53,18 +53,18 @@
         "Implemented separate interfaces for pharmacies and doctors with role-based access control."
       ],
       "technologies": [
-        { "name": "Flutter", "icon": "public/technologies/flutter.svg" },
-        { "name": "Dart", "icon": "public/technologies/dart.svg" },
-        { "name": "C#", "icon": "public/technologies/csharp.svg" },
-        { "name": "SQLite", "icon": "public/technologies/sqlite.svg" },
-        { "name": "SQL Server", "icon": "public/technologies/mssql.svg" }
+        { "name": "Flutter", "icon": "/technologies/flutter.svg" },
+        { "name": "Dart", "icon": "/technologies/dart.svg" },
+        { "name": "C#", "icon": "/technologies/csharp.svg" },
+        { "name": "SQLite", "icon": "/technologies/sqlite.svg" },
+        { "name": "SQL Server", "icon": "/technologies/mssql.svg" }
       ]
     },
     {
       "title": "Research Assistant",
       "link": "https://evo.khas.edu.tr/",
       "company": "EVOLab",
-      "companyIcon": "public/companies/evolab.png",
+      "companyIcon": "/companies/evolab.png",
       "location": "Kadir Has University",
       "period": "January 2023 - June 2025",
       "description": [
@@ -72,21 +72,21 @@
         "This project was accepted for presentation at the IEEE World Haptics 2023 Conference in Delft, Netherlands."
       ],
       "technologies": [
-        { "name": "Unity", "icon": "public/technologies/unity.svg" },
-        { "name": "C#", "icon": "public/technologies/csharp.svg" },
-        { "name": "HTC Vive", "icon": "public/technologies/vive.svg" },
-        { "name": "Oculus", "icon": "public/technologies/oculus.svg"},
-        { "name": "Arduino", "icon": "public/technologies/arduino.svg" },
-        { "name": "Mediapipe", "icon": "public/technologies/mediapipe.svg" },
-        { "name": "LaTeX", "icon": "public/technologies/latex.svg" },
-        { "name": "React", "icon": "public/technologies/reactjs.svg" },
-        { "name": "TypeScript", "icon": "public/technologies/typescript.svg" },
-        { "name": "Vite", "icon": "public/technologies/vite.svg" },
-        { "name": "Spring Boot", "icon": "public/technologies/springboot.svg" },
-        { "name": "MySQL", "icon": "public/technologies/mysql.svg" },
-        { "name": "Docker", "icon": "public/technologies/docker.svg" },
-        { "name": "Docker Compose", "icon": "public/technologies/docker.svg" },
-        { "name": "Firebase", "icon": "public/technologies/firebase.svg" }
+        { "name": "Unity", "icon": "/technologies/unity.svg" },
+        { "name": "C#", "icon": "/technologies/csharp.svg" },
+        { "name": "HTC Vive", "icon": "/technologies/vive.svg" },
+        { "name": "Oculus", "icon": "/technologies/oculus.svg"},
+        { "name": "Arduino", "icon": "/technologies/arduino.svg" },
+        { "name": "Mediapipe", "icon": "/technologies/mediapipe.svg" },
+        { "name": "LaTeX", "icon": "/technologies/latex.svg" },
+        { "name": "React", "icon": "/technologies/reactjs.svg" },
+        { "name": "TypeScript", "icon": "/technologies/typescript.svg" },
+        { "name": "Vite", "icon": "/technologies/vite.svg" },
+        { "name": "Spring Boot", "icon": "/technologies/springboot.svg" },
+        { "name": "MySQL", "icon": "/technologies/mysql.svg" },
+        { "name": "Docker", "icon": "/technologies/docker.svg" },
+        { "name": "Docker Compose", "icon": "/technologies/docker.svg" },
+        { "name": "Firebase", "icon": "/technologies/firebase.svg" }
       ]
     }
   ]
