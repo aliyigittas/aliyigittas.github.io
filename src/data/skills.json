@@ -4,43 +4,43 @@
         "content": [
             {
                 "name": "C",
-                "icon": "src/assets/technologies/c.svg"
+                "icon": "public/technologies/c.svg"
             },            
             {
                 "name": "C++",
-                "icon": "src/assets/technologies/cpp.svg"
+                "icon": "public/technologies/cpp.svg"
             },
             {
                 "name": "C#",
-                "icon": "src/assets/technologies/csharp.svg"
+                "icon": "public/technologies/csharp.svg"
             },
             {
                 "name": "Python",
-                "icon": "src/assets/technologies/python.svg"
+                "icon": "public/technologies/python.svg"
             },
             {
                 "name": "JavaScript",
-                "icon": "src/assets/technologies/javascript.svg"
+                "icon": "public/technologies/javascript.svg"
             },
             {
                 "name": "TypeScript",
-                "icon": "src/assets/technologies/typescript.svg"
+                "icon": "public/technologies/typescript.svg"
             },
             {
                 "name": "PHP",
-                "icon": "src/assets/technologies/php.svg"
+                "icon": "public/technologies/php.svg"
             },
             {
                 "name": "Kotlin",
-                "icon": "src/assets/technologies/kotlin.svg"
+                "icon": "public/technologies/kotlin.svg"
             },
             {
                 "name": "Dart",
-                "icon": "src/assets/technologies/dart.svg"
+                "icon": "public/technologies/dart.svg"
             },
             {
                 "name": "Java",
-                "icon": "src/assets/technologies/java.svg"
+                "icon": "public/technologies/java.svg"
             }
         ]
     },
@@ -49,35 +49,35 @@
         "content": [
             {
                 "name": "React",
-                "icon": "src/assets/technologies/reactjs.svg"
+            "icon": "public/technologies/reactjs.svg"
             },
             {
                 "name": "Vite",
-                "icon": "src/assets/technologies/vite.svg"
+                "icon": "public/technologies/vite.svg"
             },
             {
                 "name": "TailwindCSS",
-                "icon": "src/assets/technologies/tailwindcss.svg"
+                "icon": "public/technologies/tailwindcss.svg"
             },
             {
                 "name": "Flutter",
-                "icon": "src/assets/technologies/flutter.svg"
+                "icon": "public/technologies/flutter.svg"
             },
             {
                 "name": "JavaFX",
-                "icon": "src/assets/technologies/javafx.svg"
+                "icon": "public/technologies/javafx.svg"
             },
             {
                 "name": "Express.js",
-                "icon": "src/assets/technologies/expressjs.svg"
+                "icon": "public/technologies/expressjs.svg"
             },
             {
                 "name": "Spring Boot",
-                "icon": "src/assets/technologies/springboot.svg"
+                "icon": "public/technologies/springboot.svg"
             },
             {
                 "name": "Jetpack Compose",
-                "icon": "src/assets/technologies/jetpackcompose.svg"
+                "icon": "public/technologies/jetpackcompose.svg"
             }
         ]
     },
@@ -86,19 +86,19 @@
         "content": [
             {
                 "name": "SQL Server",
-                "icon": "src/assets/technologies/mssql.svg"
+                "icon": "public/technologies/mssql.svg"
             },
             {
                 "name": "MySQL",
-                "icon": "src/assets/technologies/mysql.svg"
+                "icon": "public/technologies/mysql.svg"
             },
             {
                 "name": "SQLite",
-                "icon": "src/assets/technologies/sqlite.svg"
+                "icon": "public/technologies/sqlite.svg"
             },
             {
                 "name": "Firebase",
-                "icon": "src/assets/technologies/firebase.svg"
+                "icon": "public/technologies/firebase.svg"
             }
         ]
     },
@@ -107,39 +107,39 @@
         "content": [
             {
                 "name": "Docker",
-                "icon": "src/assets/technologies/docker.svg"
+                "icon": "public/technologies/docker.svg"
             },
             {
                 "name": "Docker Compose",
-                "icon": "src/assets/technologies/docker.svg"
+                "icon": "public/technologies/docker.svg"
             },
             {
                 "name": "Git",
-                "icon": "src/assets/technologies/git.svg"
+                "icon": "public/technologies/git.svg"
             },
             {
                 "name": "Postman",
-                "icon": "src/assets/technologies/postman.svg"
+                "icon": "public/technologies/postman.svg"
             },
             {
                 "name": "Figma",
-                "icon": "src/assets/technologies/figma.svg"
+                "icon": "public/technologies/figma.svg"
             },
             {
                 "name": "Swagger",
-                "icon": "src/assets/technologies/swagger.svg"
+                "icon": "public/technologies/swagger.svg"
             },
             {
                 "name": "Bash",
-                "icon": "src/assets/technologies/bash.svg"
+                "icon": "public/technologies/bash.svg"
             },
             {
                 "name": "Wireshark",
-                "icon": "src/assets/technologies/wireshark.svg"
+                "icon": "public/technologies/wireshark.svg"
             },
             {
                 "name": "Trello",
-                "icon": "src/assets/technologies/trello.svg"
+                "icon": "public/technologies/trello.svg"
             }
         ]
     },
@@ -149,19 +149,19 @@
             
             {
                 "name": "macOS",
-                "icon": "src/assets/technologies/macos.svg"
+                "icon": "public/technologies/macos.svg"
             },
             {
                 "name": "Windows",
-                "icon": "src/assets/technologies/windows.svg"
+                "icon": "public/technologies/windows.svg"
             },
             {
                 "name": "Ubuntu",
-                "icon": "src/assets/technologies/ubuntu.svg"
+                "icon": "public/technologies/ubuntu.svg"
             },
             {
                 "name": "Home Assistant",
-                "icon": "src/assets/technologies/homeassistant.svg"
+                "icon": "public/technologies/homeassistant.svg"
             }
         ]
     }

@@ -2,7 +2,7 @@
   {
     "school": "Kadir Has University",
     "link": "https://www.khas.edu.tr/",
-    "icon": "src/assets/companies/khas.png",
+    "icon": "public/companies/khas.png",
     "location": "İstanbul, Türkiye",
     "degree": "B.Sc. in Computer Engineering",
     "gpa": "3.94",
@@ -14,7 +14,7 @@
   {
     "school": "Özel Devran Fen Lisesi",
     "link": "https://devran.k12.tr/",
-    "icon": "src/assets/companies/devran.png",
+    "icon": "public/companies/devran.png",
     "location": "İstanbul, Türkiye",
     "degree": "High School",
     "gpa": "",

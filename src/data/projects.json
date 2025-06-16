@@ -3,24 +3,24 @@
         "name": "CPR Trainer with Multimodal Feedback",
         "description": "A Unity project that allows users to train CPR with multimodal feedback.",
         "technologies": [
-            { "name": "Unity", "icon": "src/assets/technologies/unity.svg" },
-            { "name": "C#", "icon": "src/assets/technologies/csharp.svg" },
-            { "name": "HTC Vive", "icon": "src/assets/technologies/vive.svg" },
-            { "name": "Arduino", "icon": "src/assets/technologies/arduino.svg" },
-            { "name": "Mediapipe", "icon": "src/assets/technologies/mediapipe.svg" },
-            { "name": "React", "icon": "src/assets/technologies/reactjs.svg" },
-            { "name": "Vite", "icon": "src/assets/technologies/vite.svg" },
-            { "name": "TypeScript", "icon": "src/assets/technologies/typescript.svg" },
-            { "name": "Docker", "icon": "src/assets/technologies/docker.svg" },
-            { "name": "Docker Compose", "icon": "src/assets/technologies/docker.svg" },
-            { "name": "TailwindCSS", "icon": "src/assets/technologies/tailwindcss.svg" },
-            { "name": "Spring Boot", "icon": "src/assets/technologies/springboot.svg" },
-            { "name": "MySQL", "icon": "src/assets/technologies/mysql.svg" }
+            { "name": "Unity", "icon": "public/technologies/unity.svg" },
+            { "name": "C#", "icon": "public/technologies/csharp.svg" },
+            { "name": "HTC Vive", "icon": "public/technologies/vive.svg" },
+            { "name": "Arduino", "icon": "public/technologies/arduino.svg" },
+            { "name": "Mediapipe", "icon": "public/technologies/mediapipe.svg" },
+            { "name": "React", "icon": "public/technologies/reactjs.svg" },
+            { "name": "Vite", "icon": "public/technologies/vite.svg" },
+            { "name": "TypeScript", "icon": "public/technologies/typescript.svg" },
+            { "name": "Docker", "icon": "public/technologies/docker.svg" },
+            { "name": "Docker Compose", "icon": "public/technologies/docker.svg" },
+            { "name": "TailwindCSS", "icon": "public/technologies/tailwindcss.svg" },
+            { "name": "Spring Boot", "icon": "public/technologies/springboot.svg" },
+            { "name": "MySQL", "icon": "public/technologies/mysql.svg" }
         ],
         "githubLink": "https://github.com/aliyigittas/CPR-Trainer",
         "images": [
-            "src/assets/projects/cpr/1.png",
-            "src/assets/projects/cpr/2.png"
+            "public/projects/cpr/1.png",
+            "public/projects/cpr/2.png"
         ],
         "details": [
             "This project aims to provide a realistic CPR training experience by combining visual, audio and haptic feedback.",
@@ -33,16 +33,16 @@
         "name": "SplitTogether",
         "description": "A native android application that allows users to split bills with their friends.",
         "technologies": [
-            { "name": "Jetpack Compose", "icon": "src/assets/technologies/jetpackcompose.svg" },
-            { "name": "Kotlin", "icon": "src/assets/technologies/kotlin.svg" },
-            { "name": "Firebase", "icon": "src/assets/technologies/firebase.svg" },
-            { "name": "JavaScript", "icon": "src/assets/technologies/javascript.svg" },
-            { "name": "Express", "icon": "src/assets/technologies/expressjs.svg" }
+            { "name": "Jetpack Compose", "icon": "public/technologies/jetpackcompose.svg" },
+            { "name": "Kotlin", "icon": "public/technologies/kotlin.svg" },
+            { "name": "Firebase", "icon": "public/technologies/firebase.svg" },
+            { "name": "JavaScript", "icon": "public/technologies/javascript.svg" },
+            { "name": "Express", "icon": "public/technologies/expressjs.svg" }
         ],
         "githubLink": "https://github.com/LP-Soft/SplitTogether",
         "images": [
-            "src/assets/projects/splittogether/1.png",
-            "src/assets/projects/splittogether/2.png"
+            "public/projects/splittogether/1.png",
+            "public/projects/splittogether/2.png"
         ],
         "details": [
             "SplitTogether's main purpose is to simplify group debts by automatically calculating and optimizing settlements between group members.",
@@ -55,16 +55,16 @@
         "name": "VestHub",
         "description": "A Full-Stack E-estate agency application.",
         "technologies": [
-            { "name": "React", "icon": "src/assets/technologies/reactjs.svg" },
-            { "name": "TypeScript", "icon": "src/assets/technologies/typescript.svg" },
-            { "name": "TailwindCSS", "icon": "src/assets/technologies/tailwindcss.svg" },
-            { "name": "Spring Boot", "icon": "src/assets/technologies/springboot.svg" },
-            { "name": "MySQL", "icon": "src/assets/technologies/mysql.svg" }
+            { "name": "React", "icon": "public/technologies/reactjs.svg" },
+            { "name": "TypeScript", "icon": "public/technologies/typescript.svg" },
+            { "name": "TailwindCSS", "icon": "public/technologies/tailwindcss.svg" },
+            { "name": "Spring Boot", "icon": "public/technologies/springboot.svg" },
+            { "name": "MySQL", "icon": "public/technologies/mysql.svg" }
         ],
         "githubLink": "https://github.com/aliyigittas/vesthub",
         "images": [
-            "src/assets/projects/vesthub/1.png",
-            "src/assets/projects/vesthub/2.png"
+            "public/projects/vesthub/1.png",
+            "public/projects/vesthub/2.png"
         ],
         "details": [
             "VestHub is a comprehensive real estate listing platform connecting property owners/agents with potential buyers and renters.",
@@ -78,15 +78,15 @@
         "description": "A mobile application that helps users identify plant diseases.",
         "youtubeLink": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
         "technologies": [
-            { "name": "Flutter", "icon": "src/assets/technologies/flutter.svg" },
-            { "name": "Dart", "icon": "src/assets/technologies/dart.svg" },
-            { "name": "TensorFlow", "icon": "src/assets/technologies/tensorflow.svg" },
-            { "name": "Firebase", "icon": "src/assets/technologies/firebase.svg" }
+            { "name": "Flutter", "icon": "public/technologies/flutter.svg" },
+            { "name": "Dart", "icon": "public/technologies/dart.svg" },
+            { "name": "TensorFlow", "icon": "public/technologies/tensorflow.svg" },
+            { "name": "Firebase", "icon": "public/technologies/firebase.svg" }
         ],
         "githubLink": "https://github.com/aliyigittas/LeafLife",
         "images": [
-            "src/assets/projects/leaflife/1.png",
-            "src/assets/projects/leaflife/2.png"
+            "public/projects/leaflife/1.png",
+            "public/projects/leaflife/2.png"
         ],
         "details": [
             "LeafLife is a mobile application that identifies plant diseases using machine learning algorithms to analyze photos taken on the user's phone.",
