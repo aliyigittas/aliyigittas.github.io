@@ -11,6 +11,7 @@ type Profile = {
     description: string;
     image: string;
     socials: Socials[];
+    cv: string;
 }
 
 export type { Profile };

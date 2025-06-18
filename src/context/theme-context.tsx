@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useState, useLayoutEffect } from 'react';
 
 type Theme = 'light' | 'dark' | 'system';
 
@@ -15,8 +15,12 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   const [theme, setThemeState] = useState<Theme>('system');
   const [resolvedTheme, setResolvedTheme] = useState<'light' | 'dark'>('light');
 
-  // Sistem temasını dinle
-  useEffect(() => {
+  // Sync the <html> tag class *before paint* to avoid a visible flash/flicker
+  // when the user switches the theme. useLayoutEffect runs in the same phase
+  // the DOM mutations are flushed, right after React commits the updates but
+  // before the browser has painted, ensuring the correct class is already
+  // present when the frame is rendered.
+  useLayoutEffect(() => {
     const matchMedia = window.matchMedia('(prefers-color-scheme: dark)');
 
     const applyResolvedTheme = () => {
@@ -44,9 +48,19 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
     }
   }, []);
 
+  // Apply the class synchronously so the UI updates in the same frame the
+  // user clicks. This avoids a brief flash while React schedules/renders and
+  // the layout-effect runs.
   const setTheme = (newTheme: Theme) => {
     setThemeState(newTheme);
+
+    // Persist choice
     localStorage.setItem('theme', newTheme);
+
+    // Immediately reflect choice on <html> before the next paint.
+    const matchMedia = window.matchMedia('(prefers-color-scheme: dark)');
+    const shouldUseDark = newTheme === 'system' ? matchMedia.matches : newTheme === 'dark';
+    document.documentElement.classList.toggle('dark', shouldUseDark);
   };
 
   const toggleTheme = () => {

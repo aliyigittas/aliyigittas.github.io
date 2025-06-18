@@ -1,0 +1,292 @@
+import { useState, useRef, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Settings, Menu, X, Moon, Laptop, Sun } from "lucide-react";
+import { useTheme } from "../context/theme-context";
+
+interface TopbarProps {
+  onSectionChange: (section: string) => void;
+  currentSection: string;
+}
+
+const Topbar = ({ onSectionChange, currentSection }: TopbarProps) => {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { theme, setTheme } = useTheme();
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const settingsRef = useRef<HTMLDivElement>(null);
+  const settingsButtonRef = useRef<HTMLButtonElement>(null);
+  const hasMounted = useRef(false);
+
+  const sections = [
+    { id: "profile", label: "Profile" },
+    { id: "experience", label: "Experience" },
+    { id: "skills", label: "Skills" },
+    { id: "projects", label: "Projects" },
+    { id: "education", label: "Education" },
+  ];
+
+  // Close settings when clicking outside OR when the user scrolls away.
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        isSettingsOpen &&
+        settingsRef.current &&
+        settingsButtonRef.current &&
+        !settingsRef.current.contains(event.target as Node) &&
+        !settingsButtonRef.current.contains(event.target as Node)
+      ) {
+        setIsSettingsOpen(false);
+      }
+    };
+
+    // Close settings on scroll when the user moves the page more than a
+    // threshold so tiny layout shifts from theme changes do not dismiss it.
+    const openScrollY = window.scrollY;
+    const SCROLL_THRESHOLD = 60; // px
+
+    const closeOnScroll = () => {
+      if (Math.abs(window.scrollY - openScrollY) > SCROLL_THRESHOLD) {
+        setIsSettingsOpen(false);
+      }
+    };
+
+    if (isSettingsOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+      window.addEventListener('scroll', closeOnScroll, { passive: true });
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('scroll', closeOnScroll);
+    };
+  }, [isSettingsOpen]);
+
+  // After the first render mark component as mounted so subsequent
+  // re-renders won't replay the entry animation.
+  useEffect(() => {
+    hasMounted.current = true;
+  }, []);
+
+  const NavLinks = () => (
+    <div className="relative flex space-x-10">
+      {sections.map((section) => (
+        <button
+          key={section.id}
+          onClick={() => {
+            onSectionChange(section.id);
+            setIsMobileMenuOpen(false);
+            setIsSettingsOpen(false);
+          }}
+          className={`relative text-base font-semibold text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer`}
+        >
+          {section.label}
+          {currentSection === section.id && (
+            <motion.div
+              layoutId="underline"
+              className="absolute -bottom-1 left-0 w-full h-0.5 bg-blue-500 rounded-full"
+              transition={{ type: "spring", stiffness: 500, damping: 30 }}
+            />
+          )}
+        </button>
+      ))}
+    </div>
+  );
+
+  const MobileNavLinks = () => (
+    <>
+      {sections.map((section) => (
+        <button
+          key={section.id}
+          onClick={() => {
+            onSectionChange(section.id);
+            setIsMobileMenuOpen(false);
+            setIsSettingsOpen(false);
+          }}
+          className={`text-left w-full text-base font-semibold text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer`}
+        >
+          {section.label}
+        </button>
+      ))}
+    </>
+  );
+
+  const ThemeToggleSlider = ({ isMobile = false }: { isMobile?: boolean }) => {
+    const themes = [
+      { id: "light", label: "Light", icon: <Sun className="w-4 h-4" /> },
+      { id: "system", label: "System", icon: <Laptop className="w-4 h-4" /> },
+      { id: "dark", label: "Dark", icon: <Moon className="w-4 h-4" /> },
+    ];
+
+    const currentIndex = themes.findIndex(t => t.id === theme);
+    const sliderWidth = isMobile ? "100%" : "280px";
+
+    return (
+      <div className="space-y-3">
+        <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">
+          Theme
+        </p>
+        <div 
+          className="relative bg-gray-200 dark:bg-gray-700 rounded-full h-fit w-fit p-1"
+          style={{ width: sliderWidth }}
+        >
+          {/* Sliding indicator */}
+          <motion.div
+            layoutId="theme-slider-indicator"
+            className="absolute inset-1 bg-white dark:bg-black rounded-full shadow-sm"
+            style={{
+              width: `calc(${100 / themes.length}% - 8px)`,
+            }}
+            animate={{
+              left: `calc(${(currentIndex * 100) / themes.length}% + 4px)`,
+            }}
+            transition={{
+              type: "tween",
+              duration: 0.2,
+              ease: "easeOut",
+            }}
+          />
+          
+          {/* Theme options */}
+          <div className="relative flex">
+            {themes.map((themeOption) => (
+              <button
+                key={themeOption.id}
+                onClick={() => setTheme(themeOption.id as "light" | "dark" | "system")}
+                className={`flex items-center ${isMobile ? 'gap-2 px-3 py-2' : 'gap-1.5 px-4 py-2.5'} text-sm rounded-full transition-all flex-1 justify-center cursor-pointer relative z-10 ${
+                  theme === themeOption.id
+                    ? "text-black dark:text-white font-semibold"
+                    : "text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-gray-100"
+                }`}
+              >
+                {themeOption.icon}
+                <span className={isMobile ? "block" : "block"}>
+                  {themeOption.label}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <AnimatePresence>
+      <motion.nav
+        initial={hasMounted.current ? false : { y: -100 }}
+        animate={{ y: 0 }}
+        exit={{ y: -100 }}
+        className="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 backdrop-blur-md bg-white/30 dark:bg-black/30 border border-gray-200 dark:border-gray-800 shadow-lg transition-all duration-200 rounded-xl w-[95%] max-w-5xl"
+      >
+        <div className="px-4">
+          <div className="flex items-center justify-between h-16">
+            {/* Left - Hamburger Menu */}
+            <div className="flex items-center w-full lg:w-auto">
+              <button
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                className="lg:hidden p-2 hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors cursor-pointer rounded-full"
+              >
+                {isMobileMenuOpen ? (
+                  <X className="w-6 h-6" />
+                ) : (
+                  <Menu className="w-6 h-6" />
+                )}
+              </button>
+
+              {/* Name (Mobile) */}
+              <p
+                className="lg:hidden mx-auto font-bold text-lg text-gray-800 dark:text-gray-200 cursor-pointer transition-colors hover:text-blue-600 dark:hover:text-blue-400"
+                onClick={() => onSectionChange("profile")}
+              >
+                Ali Taş
+              </p>
+            </div>
+
+            {/* Center - Name (Desktop) + NavLinks */}
+            <div className="hidden lg:flex items-center space-x-12 justify-start flex-1">
+              <p
+                className="text-lg font-bold text-gray-800 dark:text-gray-200 cursor-pointer transition-colors hover:text-blue-600 dark:hover:text-blue-400"
+                onClick={() => onSectionChange("profile")}
+              >
+                Ali Taş
+              </p>
+              <NavLinks />
+            </div>
+
+            {/* Right - Settings Button */}
+            <div className="flex items-center">
+              <button
+                ref={settingsButtonRef}
+                onClick={() => 
+                    {
+                        setIsSettingsOpen(!isSettingsOpen)
+                        //rotate icon little bit
+                    }
+                }
+                className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors cursor-pointer"
+              >
+                <Settings className="w-6 h-6" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile Menu */}
+        <AnimatePresence>
+          {isMobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.2 }}
+              className="lg:hidden border-t border-gray-200 dark:border-gray-800"
+            >
+              <div className="px-4 py-3 space-y-3">
+                <MobileNavLinks />
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Mobile Settings */}
+        <AnimatePresence>
+          {isSettingsOpen && (
+            <motion.div
+              ref={settingsRef}
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.2 }}
+              className="lg:hidden border-t border-gray-200 dark:border-gray-800"
+            >
+              <div className="px-4 py-3">
+                <ThemeToggleSlider isMobile={true} />
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.nav>
+      
+      {/* Desktop Settings */}
+      <AnimatePresence>
+        {isSettingsOpen && (
+          <motion.div 
+            ref={settingsRef}
+            className="hidden lg:block fixed top-18 left-1/2 translate-x-1/3 transform z-50 w-[95%] max-w-5xl"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
+            transition={{ duration: 0.15 }}
+          >
+            <div className="fixed z-40 w-fit bg-white/30 dark:bg-black/30 border border-gray-200 dark:border-gray-800 shadow-lg transition-all duration-200 rounded-xl h-fit backdrop-blur-md transform -translate-x-1/2">
+              <div className="px-5 py-4">
+                <ThemeToggleSlider isMobile={false} />
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </AnimatePresence>
+  );
+};
+
+export default Topbar;

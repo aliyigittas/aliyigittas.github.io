@@ -1,52 +1,87 @@
-import { ThemeToggle } from "./components/ThemeToggle";
+import { useState, useEffect } from "react";
 import ProfileInfo from "./components/ProfileInfo";
 import Experiences from "./components/Experiences";
 import Education from "./components/Education";
 import Projects from "./components/Projects";
 import Skills from "./components/Skills";
+import Topbar from "./components/Topbar";
 import { motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 
 const Portfolio = () => {
+  const [currentSection, setCurrentSection] = useState("profile");
+
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+      setCurrentSection(sectionId);
+    }
+  };
+
+  // Update currentSection based on scroll position, so nav highlighting works.
+  useEffect(() => {
+    const sections = ["profile", "experience", "skills", "projects", "education"];
+
+    const handleScroll = () => {
+      const scrollY = window.scrollY + window.innerHeight / 3;
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (el) {
+          const { offsetTop, offsetHeight } = el;
+          if (scrollY >= offsetTop && scrollY < offsetTop + offsetHeight) {
+            setCurrentSection(id);
+            break;
+          }
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
     <main className="bg-white dark:bg-black text-black dark:text-white min-h-screen transition-colors">
-      <nav className="flex justify-between items-center px-4 py-2 border-b border-gray-300 dark:border-gray-700">
-        <h1 className="text-lg font-bold text-red-600 dark:text-red-400">
-          🚧 !!! THIS WEBSITE IS STILL UNDER CONSTRUCTION !!! 🚧
-        </h1>
-        <div className="space-x-2">
-          <ThemeToggle />
-        </div>
-      </nav>
-      <section className="flex flex-col justify-between min-h-screen">
-        <ProfileInfo />
-        <div className="flex justify-center mb-4 sticky bottom-8">
-          <motion.button
-            onClick={() => {
-              document
-                .getElementById("experience")
-                ?.scrollIntoView({ behavior: "smooth" });
-            }}
-            className="bg-blue-500 text-white px-4 py-2 rounded-xs flex flex-row items-center gap-2 cursor-pointer"
-            animate={{ y: [0, -10, 0, -10, 0] }}
-            transition={{
-              duration: 4,
-              repeat: Infinity,
-              repeatType: "reverse",
-              ease: "easeInOut",
-            }}
-          >
-            <div className="flex flex-row items-center gap-2">
-              <p className="text-sm font-bold">View My Experience</p>
-              <ArrowDown className="w-6 h-6" />
-            </div>
-          </motion.button>
-        </div>
-      </section>
-      <Experiences />
-      <Skills />
-      <Projects />
-      <Education />
+      <Topbar 
+        onSectionChange={scrollToSection} 
+        currentSection={currentSection} 
+      />
+      <div className="pt-12">
+        <section id="profile" className="flex flex-col justify-between min-h-screen">
+          <ProfileInfo />
+          <div className="flex justify-center mb-4 sticky bottom-8">
+            <motion.button
+              onClick={() => scrollToSection("experience")}
+              className="bg-blue-500 text-white px-4 py-2 rounded-xs flex flex-row items-center gap-2 cursor-pointer"
+              animate={{ y: [0, -10, 0, -10, 0] }}
+              transition={{
+                duration: 4,
+                repeat: Infinity,
+                repeatType: "reverse",
+                ease: "easeInOut",
+              }}
+            >
+              <div className="flex flex-row items-center gap-2">
+                <p className="text-sm font-bold">View My Experience</p>
+                <ArrowDown className="w-6 h-6" />
+              </div>
+            </motion.button>
+          </div>
+        </section>
+        <section id="experience">
+          <Experiences />
+        </section>
+        <section id="skills">
+          <Skills />
+        </section>
+        <section id="projects">
+          <Projects />
+        </section>
+        <section id="education">
+          <Education />
+        </section>
+      </div>
     </main>
   );
 };
