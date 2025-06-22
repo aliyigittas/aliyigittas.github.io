@@ -1,14 +1,19 @@
-import skills from "../data/skills.json";
+import skillsEn from "../data/en/skills.json";
+import skillsTr from "../data/tr/skills.json";
 import TechnologyPill from "./TechnologyPill";
+import { useTranslation } from "react-i18next";
+import i18n from "../i18n";
 
 function Skills() {
+  const { t } = useTranslation();
+  const skills = i18n.language === "en" ? skillsEn : skillsTr;
   return (
     <section id="skills" className="px-4 py-12 max-w-7xl mx-auto">
       <h3 className="text-4xl text-center mb-6 text-blue-500">
-        Skills
+        {t("skills")}
       </h3>
       <p className="text-center text-gray-600 dark:text-gray-400 mb-6">
-        Here are some of the technologies I've worked with.
+        {t("skills-description")}
       </p>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 w-full">
         {skills.map((skill) => (

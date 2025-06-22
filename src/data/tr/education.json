@@ -1,0 +1,29 @@
+[
+  {
+    "school": "Kadir Has Üniversitesi",
+    "link": "https://www.khas.edu.tr/",
+    "icon": "/companies/khas.png",
+    "location": "İstanbul, Türkiye",
+    "degree": "Bilgisayar Mühendisliği Lisans",
+    "gpa": "3.94",
+    "period": "Eylül 2020 - Haziran 2025",
+    "description": [
+      "50% + Onur Bursları",
+      "2. En Yüksek GPA - Bilgisayar Mühendisliği Bölümü",
+      "3. En Yüksek GPA - Mühendislik ve Doğa Bilimleri Fakültesi",
+      "3. En Yüksek GPA - Kadir Has Üniversitesi"
+    ]
+  },
+  {
+    "school": "Özel Devran Fen Lisesi",
+    "link": "https://devran.k12.tr/",
+    "icon": "/companies/devran.png",
+    "location": "İstanbul, Türkiye",
+    "degree": "Fen Lisesi",
+    "gpa": "",
+    "period": "Eylül 2016 - Haziran 2020",
+    "description": [
+      "Lise Diploması"
+    ]
+  }
+] 

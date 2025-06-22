@@ -1,14 +1,19 @@
 import { motion } from "framer-motion";
-import experiences from "../data/experiences.json";
+import experiencesEn from "../data/en/experiences.json";
+import experiencesTr from "../data/tr/experiences.json";
 import { SquareArrowOutUpRight } from "lucide-react";
 import TechnologyPill from "./TechnologyPill";
+import { useTranslation } from "react-i18next";
+import i18n from "../i18n";
 
 function Experiences() {
+  const { t } = useTranslation();
+  const experiences = i18n.language === "en" ? experiencesEn : experiencesTr;
   return (
     <section id="experience" className="px-4 py-12 ">
-      <h3 className="text-4xl text-center mb-6 text-blue-500">Experiences</h3>
+      <h3 className="text-4xl text-center mb-6 text-blue-500">{t("experience")}</h3>
       <p className="text-center text-gray-600 dark:text-gray-400 mb-12">
-        My professional journey so far.
+        {t("experience-description")}
       </p>
       <div className="space-y-6 max-w-7xl mx-auto select-none">
         {experiences.map((job, i) => (

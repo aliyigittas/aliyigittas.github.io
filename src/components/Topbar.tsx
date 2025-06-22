@@ -1,7 +1,16 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Settings, Menu, X, Moon, Laptop, Sun } from "lucide-react";
+import {
+  Settings,
+  Menu,
+  X,
+  Moon,
+  Laptop,
+  Sun,
+} from "lucide-react";
 import { useTheme } from "../context/theme-context";
+import { useTranslation } from "react-i18next";
+import i18n from "../i18n";
 
 interface TopbarProps {
   onSectionChange: (section: string) => void;
@@ -15,13 +24,13 @@ const Topbar = ({ onSectionChange, currentSection }: TopbarProps) => {
   const settingsRef = useRef<HTMLDivElement>(null);
   const settingsButtonRef = useRef<HTMLButtonElement>(null);
   const hasMounted = useRef(false);
-
+  const { t } = useTranslation();
   const sections = [
-    { id: "profile", label: "Profile" },
-    { id: "experience", label: "Experience" },
-    { id: "skills", label: "Skills" },
-    { id: "projects", label: "Projects" },
-    { id: "education", label: "Education" },
+    { id: "profile", label: t("profile") },
+    { id: "experience", label: t("experience") },
+    { id: "skills", label: t("skills") },
+    { id: "projects", label: t("projects") },
+    { id: "education", label: t("education") },
   ];
 
   // Close settings when clicking outside OR when the user scrolls away.
@@ -50,13 +59,13 @@ const Topbar = ({ onSectionChange, currentSection }: TopbarProps) => {
     };
 
     if (isSettingsOpen) {
-      document.addEventListener('mousedown', handleClickOutside);
-      window.addEventListener('scroll', closeOnScroll, { passive: true });
+      document.addEventListener("mousedown", handleClickOutside);
+      window.addEventListener("scroll", closeOnScroll, { passive: true });
     }
 
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      window.removeEventListener('scroll', closeOnScroll);
+      document.removeEventListener("mousedown", handleClickOutside);
+      window.removeEventListener("scroll", closeOnScroll);
     };
   }, [isSettingsOpen]);
 
@@ -111,20 +120,20 @@ const Topbar = ({ onSectionChange, currentSection }: TopbarProps) => {
 
   const ThemeToggleSlider = ({ isMobile = false }: { isMobile?: boolean }) => {
     const themes = [
-      { id: "light", label: "Light", icon: <Sun className="w-4 h-4" /> },
-      { id: "system", label: "System", icon: <Laptop className="w-4 h-4" /> },
-      { id: "dark", label: "Dark", icon: <Moon className="w-4 h-4" /> },
+      { id: "light", label: t("light"), icon: <Sun className="w-4 h-4" /> },
+      { id: "system", label: t("system"), icon: <Laptop className="w-4 h-4" /> },
+      { id: "dark", label: t("dark"), icon: <Moon className="w-4 h-4" /> },
     ];
 
-    const currentIndex = themes.findIndex(t => t.id === theme);
+    const currentIndex = themes.findIndex((t) => t.id === theme);
     const sliderWidth = isMobile ? "100%" : "280px";
 
     return (
       <div className="space-y-3">
         <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">
-          Theme
+          {t("theme")}
         </p>
-        <div 
+        <div
           className="relative bg-gray-200 dark:bg-gray-700 rounded-full h-fit w-fit p-1"
           style={{ width: sliderWidth }}
         >
@@ -144,14 +153,18 @@ const Topbar = ({ onSectionChange, currentSection }: TopbarProps) => {
               ease: "easeOut",
             }}
           />
-          
+
           {/* Theme options */}
           <div className="relative flex">
             {themes.map((themeOption) => (
               <button
                 key={themeOption.id}
-                onClick={() => setTheme(themeOption.id as "light" | "dark" | "system")}
-                className={`flex items-center ${isMobile ? 'gap-2 px-3 py-2' : 'gap-1.5 px-4 py-2.5'} text-sm rounded-full transition-all flex-1 justify-center cursor-pointer relative z-10 ${
+                onClick={() =>
+                  setTheme(themeOption.id as "light" | "dark" | "system")
+                }
+                className={`flex items-center ${
+                  isMobile ? "gap-2 px-3 py-2" : "gap-1.5 px-4 py-2.5"
+                } text-sm rounded-full transition-all flex-1 justify-center cursor-pointer relative z-10 ${
                   theme === themeOption.id
                     ? "text-black dark:text-white font-semibold"
                     : "text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-gray-100"
@@ -160,6 +173,70 @@ const Topbar = ({ onSectionChange, currentSection }: TopbarProps) => {
                 {themeOption.icon}
                 <span className={isMobile ? "block" : "block"}>
                   {themeOption.label}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  const LanguageToggleSlider = ({
+    isMobile = false,
+  }: {
+    isMobile?: boolean;
+  }) => {
+    const languages = [
+      { id: "en", label: "English", icon: <img src="/languages/english.svg" className="w-4 h-4" /> },
+      { id: "tr", label: "Türkçe", icon: <img src="/languages/turkish.svg" className="w-4 h-4" /> },
+    ];
+
+    const currentIndex = languages.findIndex((l) => l.id === i18n.language);
+    const sliderWidth = isMobile ? "100%" : "280px";
+
+    return (
+      <div className="space-y-3">
+        <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">
+          {t("language")}
+        </p>
+        <div
+          className="relative bg-gray-200 dark:bg-gray-700 rounded-full h-fit w-fit p-1"
+          style={{ width: sliderWidth }}
+        >
+          <motion.div
+            layoutId="language-slider-indicator"
+            className="absolute inset-1 bg-white dark:bg-black rounded-full shadow-sm"
+            style={{
+              width: `calc(${100 / languages.length}% - 8px)`,
+            }}
+            animate={{
+              left: `calc(${(currentIndex * 100) / languages.length}% + 4px)`,
+            }}
+            transition={{
+              type: "tween",
+              duration: 0.2,
+              ease: "easeOut",
+            }}
+          />
+
+          {/* Language options */}
+          <div className="relative flex">
+            {languages.map((languageOption) => (
+              <button
+                key={languageOption.id}
+                onClick={() => i18n.changeLanguage(languageOption.id)}
+                className={`flex items-center ${
+                  isMobile ? "gap-2 px-3 py-2" : "gap-1.5 px-4 py-2.5"
+                } text-sm rounded-full transition-all flex-1 justify-center cursor-pointer relative z-10 ${
+                  i18n.language === languageOption.id
+                    ? "text-black dark:text-white font-semibold"
+                    : "text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-gray-100"
+                }`}
+              >
+                {languageOption.icon}
+                <span className={isMobile ? "block" : "block"}>
+                  {languageOption.label}
                 </span>
               </button>
             ))}
@@ -214,18 +291,25 @@ const Topbar = ({ onSectionChange, currentSection }: TopbarProps) => {
 
             {/* Right - Settings Button */}
             <div className="flex items-center">
-              <button
+              <motion.button
                 ref={settingsButtonRef}
-                onClick={() => 
-                    {
-                        setIsSettingsOpen(!isSettingsOpen)
-                        //rotate icon little bit
-                    }
-                }
+                animate={{
+                  rotate: isSettingsOpen ? 45 : 0,
+                }}
+                transition={{
+                  duration: 0.1,
+                  ease: "easeInOut",
+                }}
+                whileHover={{
+                  scale: 1.1,
+                }}
+                onClick={() => {
+                  setIsSettingsOpen(!isSettingsOpen);
+                }}
                 className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors cursor-pointer"
               >
                 <Settings className="w-6 h-6" />
-              </button>
+              </motion.button>
             </div>
           </div>
         </div>
@@ -258,18 +342,19 @@ const Topbar = ({ onSectionChange, currentSection }: TopbarProps) => {
               transition={{ duration: 0.2 }}
               className="lg:hidden border-t border-gray-200 dark:border-gray-800"
             >
-              <div className="px-4 py-3">
+              <div className="px-4 py-3 flex flex-col gap-3">
                 <ThemeToggleSlider isMobile={true} />
+                <LanguageToggleSlider isMobile={true} />
               </div>
             </motion.div>
           )}
         </AnimatePresence>
       </motion.nav>
-      
+
       {/* Desktop Settings */}
       <AnimatePresence>
         {isSettingsOpen && (
-          <motion.div 
+          <motion.div
             ref={settingsRef}
             className="hidden lg:block fixed top-18 left-1/2 translate-x-1/3 transform z-50 w-[95%] max-w-5xl"
             initial={{ opacity: 0, scale: 0.95 }}
@@ -280,6 +365,11 @@ const Topbar = ({ onSectionChange, currentSection }: TopbarProps) => {
             <div className="fixed z-40 w-fit bg-white/30 dark:bg-black/30 border border-gray-200 dark:border-gray-800 shadow-lg transition-all duration-200 rounded-xl h-fit backdrop-blur-md transform -translate-x-1/2">
               <div className="px-5 py-4">
                 <ThemeToggleSlider isMobile={false} />
+              </div>
+              <div className="w-fit">
+                <div className="px-5 py-4">
+                  <LanguageToggleSlider isMobile={false} />
+                </div>
               </div>
             </div>
           </motion.div>

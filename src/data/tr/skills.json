@@ -1,6 +1,6 @@
 [
     {
-        "name": "Programming Languages",
+        "name": "Programlama Dilleri",
         "content": [
             {
                 "name": "C",
@@ -45,7 +45,7 @@
         ]
     },
     {
-        "name": "Frameworks",
+        "name": "Framework'ler",
         "content": [
             {
                 "name": "React",
@@ -82,7 +82,7 @@
         ]
     },
     {
-        "name": "Databases",
+        "name": "Veritabanları",
         "content": [
             {
                 "name": "SQL Server",
@@ -103,7 +103,7 @@
         ]
     },
     {
-        "name": "Tools",
+        "name": "Araçlar",
         "content": [
             {
                 "name": "Docker",
@@ -130,6 +130,10 @@
                 "icon": "/technologies/swagger.svg"
             },
             {
+                "name": "Unity",
+                "icon": "/technologies/unity.svg"
+            },
+            {
                 "name": "Bash",
                 "icon": "/technologies/bash.svg"
             },
@@ -144,7 +148,7 @@
         ]
     },
     {
-        "name": "Operating Systems",
+        "name": "İşletim Sistemleri",
         "content": [
             
             {

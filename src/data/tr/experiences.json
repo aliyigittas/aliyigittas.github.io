@@ -1,0 +1,92 @@
+[
+    {
+      "title": "Yazılım Geliştirme Stajyeri",
+      "link": "https://www.bordatech.com/",
+      "company": "Borda Teknoloji Bilişim Aş.",
+      "companyIcon": "/companies/borda.png",
+      "location": "İstanbul, Türkiye",
+      "period": "Haziran 2024 - Eylül 2024",
+      "description": [
+        "Ameliyathane odası planlama için özel bir algoritmayı kullanan bir web uygulaması geliştirilmesinde görev aldım.",
+        "Quattro (Borda'nın ürünü) hakkında sorulara cevap veren ve kullanıcı için bazı görevler yapabilen bir chatbot geliştirildi."
+      ],
+      "technologies": [
+        { "name": "React", "icon": "/technologies/reactjs.svg" },
+        { "name": "TypeScript", "icon": "/technologies/typescript.svg" },
+        { "name": "Vite", "icon": "/technologies/vite.svg" },
+        { "name": "Flutter", "icon": "/technologies/flutter.svg" },
+        { "name": "Dart", "icon": "/technologies/dart.svg" },
+        { "name": "TailwindCSS", "icon": "/technologies/tailwindcss.svg" },
+        { "name": ".NET", "icon": "/technologies/dotnet.svg" },
+        { "name": "C#", "icon": "/technologies/csharp.svg" },
+        { "name": "FastAPI", "icon": "/technologies/fastapi.svg" },
+        { "name": "Python", "icon": "/technologies/python.svg" },
+        { "name": "PostgreSQL", "icon": "/technologies/postgresql.svg" },
+        { "name": "Docker", "icon": "/technologies/docker.svg" },
+        { "name": "Docker Compose", "icon": "/technologies/docker.svg" }
+      ]
+    },
+    {
+      "title": "Öğrenci Asistan",
+      "link": "https://www.khas.edu.tr/",
+      "company": "Kadir Has University",
+      "companyIcon": "/companies/khas.png",
+      "location": "İstanbul, Türkiye",
+      "period": "Ekim 2023 - Temmuz 2024",
+      "description": [
+        "Bilgisayar Programlama II (2023 - 2024 Güz)",
+        "Veri Yapıları ve Algoritmalar (2023 - 2024 Bahar)"
+      ],
+      "technologies": [
+        { "name": "C++", "icon": "/technologies/cpp.svg" }
+      ]
+    },
+    {
+      "title": "Yazılım Mühendisi Stajyeri",
+      "link": "https://www.veribase.com/",
+      "company": "Veribilim Yazılım Bilgisayar San. Tic. Ltd.",
+      "companyIcon": "/companies/veribase.png",
+      "location": "İstanbul, Türkiye",
+      "period": "Temmuz 2023 - Ağustos 2023",
+      "description": [
+        "Cihazın depolama alanında AES256 ile şifrelenmiş imzaları saklayan ve kullanıcıların imzalarını ekleyebildiği bir mobil uygulama geliştirdim.",
+        "Rol tabanlı erişim kontrolü ile farklı eczaneler ve doktorlar için ayrı arayüzler uyguladım."
+      ],
+      "technologies": [
+        { "name": "Flutter", "icon": "/technologies/flutter.svg" },
+        { "name": "Dart", "icon": "/technologies/dart.svg" },
+        { "name": "C#", "icon": "/technologies/csharp.svg" },
+        { "name": "SQLite", "icon": "/technologies/sqlite.svg" },
+        { "name": "SQL Server", "icon": "/technologies/mssql.svg" }
+      ]
+    },
+    {
+      "title": "Araştırma Asistanı",
+      "link": "https://evo.khas.edu.tr/",
+      "company": "EVOLab",
+      "companyIcon": "/companies/evolab.png",
+      "location": "Kadir Has Üniversitesi",
+      "period": "Ocak 2023 - Haziran 2025",
+      "description": [
+        "Multimodal Geri Bildirim ile CPR Eğiticisi (CPR Trainer with Multimodal Feedback) adlı mezuniyet projemi geliştirdim.",
+        "Bu proje IEEE World Haptics 2023 Konferansında Delft, Hollanda'da sunulmak üzere kabul edildi."
+      ],
+      "technologies": [
+        { "name": "Unity", "icon": "/technologies/unity.svg" },
+        { "name": "C#", "icon": "/technologies/csharp.svg" },
+        { "name": "HTC Vive", "icon": "/technologies/vive.svg" },
+        { "name": "Oculus", "icon": "/technologies/oculus.svg"},
+        { "name": "Arduino", "icon": "/technologies/arduino.svg" },
+        { "name": "Mediapipe", "icon": "/technologies/mediapipe.svg" },
+        { "name": "LaTeX", "icon": "/technologies/latex.svg" },
+        { "name": "React", "icon": "/technologies/reactjs.svg" },
+        { "name": "TypeScript", "icon": "/technologies/typescript.svg" },
+        { "name": "Vite", "icon": "/technologies/vite.svg" },
+        { "name": "Spring Boot", "icon": "/technologies/springboot.svg" },
+        { "name": "MySQL", "icon": "/technologies/mysql.svg" },
+        { "name": "Docker", "icon": "/technologies/docker.svg" },
+        { "name": "Docker Compose", "icon": "/technologies/docker.svg" },
+        { "name": "Firebase", "icon": "/technologies/firebase.svg" }
+      ]
+    }
+  ]

@@ -25,8 +25,9 @@
         "details": [
             "This project aims to provide a realistic CPR training experience by combining visual, audio and haptic feedback.",
             "Arm position is detected using Mediapipe and the user is given feedback on their arm position.",
-            "The system provides feedback on the user's chest compression depth and rate.",
-            "A web application is developed to provide a user-friendly interface for the system."
+            "The system provides real-time feedback on the user's chest compression depth and rate.",
+            "A web application is developed to provide a user-friendly interface for the system.",
+            "AI-powered development suggestions are provided to users."
         ]
     },    
     {

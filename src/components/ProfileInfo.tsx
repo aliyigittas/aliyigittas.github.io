@@ -1,8 +1,13 @@
 import { motion } from "framer-motion";
-import profile from "../data/profile.json";
+import profileEn from "../data/en/profile.json";
+import profileTr from "../data/tr/profile.json";
 import { SquareArrowOutUpRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import i18n from "../i18n";
 
 function ProfileInfo() {
+  const { t } = useTranslation();
+  const profile = i18n.language === "en" ? profileEn : profileTr;
   return (
     <section className="flex flex-col items-center text-center justify-center h-screen pb-16">
       <div className="relative">
@@ -40,7 +45,7 @@ function ProfileInfo() {
         transition={{ delay: 0.2 }}
         className="text-6xl font-mono"
       >
-        Hi, I am <span className="text-blue-500">{profile.name}</span>!
+        {t("greeting")} <span className="text-blue-500">{profile.name}</span>!
       </motion.h2>
 
       <motion.div
@@ -64,7 +69,7 @@ function ProfileInfo() {
       >
         <a href={profile.cv} target="_blank" rel="noopener noreferrer" className="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded text-black dark:text-white">
           <div className="flex flex-row gap-2 items-center justify-center">
-            <p>View CV</p>
+            <p>{t("view-cv")}</p>
             <SquareArrowOutUpRight className="w-4 h-4" />
           </div>
         </a>

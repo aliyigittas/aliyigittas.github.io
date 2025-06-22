@@ -1,0 +1,97 @@
+[
+    {
+        "name": "Multimodal Geri Bildirim ile CPR Eğiticisi",
+        "description": "Unity ile geliştirilen bir CPR eğiticisi uygulaması.",
+        "technologies": [
+            { "name": "Unity", "icon": "/technologies/unity.svg" },
+            { "name": "C#", "icon": "/technologies/csharp.svg" },
+            { "name": "HTC Vive", "icon": "/technologies/vive.svg" },
+            { "name": "Arduino", "icon": "/technologies/arduino.svg" },
+            { "name": "Mediapipe", "icon": "/technologies/mediapipe.svg" },
+            { "name": "React", "icon": "/technologies/reactjs.svg" },
+            { "name": "Vite", "icon": "/technologies/vite.svg" },
+            { "name": "TypeScript", "icon": "/technologies/typescript.svg" },
+            { "name": "Docker", "icon": "/technologies/docker.svg" },
+            { "name": "Docker Compose", "icon": "/technologies/docker.svg" },
+            { "name": "TailwindCSS", "icon": "/technologies/tailwindcss.svg" },
+            { "name": "Spring Boot", "icon": "/technologies/springboot.svg" },
+            { "name": "MySQL", "icon": "/technologies/mysql.svg" }
+        ],
+        "githubLink": "https://github.com/aliyigittas/CPR-Trainer",
+        "images": [
+            "/projects/cpr/1.png",
+            "/projects/cpr/2.png"
+        ],
+        "details": [
+            "Bu proje, görsel, ses ve haptic geri bildirimleri birleştirerek gerçekçi bir CPR eğitimi deneyimi sağlamayı amaçlıyor.",
+            "Kullanıcının kol konumunu Mediapipe ile algılanır ve kullanıcıya kol konumuna göre geri bildirim verilir.",
+            "Sistem, kullanıcının göğüs sıkıştırma derinliği ve hızına göre gerçek zamanlı geri bildirim verir.",
+            "Sistem için kullanıcı dostu bir web arayüzü geliştirildi.",
+            "Kullanıcılara yapay zeka destekli gelişim önerileri sunulur."
+        ]
+    },    
+    {
+        "name": "SplitTogether",
+        "description": "SplitTogether, arkadaşlarınızla harcamalarınızı paylaşmanızı sağlayan bir Android uygulaması.",
+        "technologies": [
+            { "name": "Jetpack Compose", "icon": "/technologies/jetpackcompose.svg" },
+            { "name": "Kotlin", "icon": "/technologies/kotlin.svg" },
+            { "name": "Firebase", "icon": "/technologies/firebase.svg" },
+            { "name": "JavaScript", "icon": "/technologies/javascript.svg" },
+            { "name": "Express", "icon": "/technologies/expressjs.svg" }
+        ],
+        "githubLink": "https://github.com/LP-Soft/SplitTogether",
+        "images": [
+            "/projects/splittogether/1.png",
+            "/projects/splittogether/2.png"
+        ],
+        "details": [
+            "SplitTogether, grup üyeleri arasındaki harcamaları otomatik olarak hesaplayarak ve optimize ederek grup borçlarını basitleştirmeyi amaçlıyor.",
+            "Kullanıcılar, farklı amaçlar için gruplar oluşturabilir, özel bölümlerle harcamalar ekleyebilir ve tüm gruplar arasındaki bakiyeleri takip edebilir.",
+            "Özellikler, özelleştirilebilir ayarlarla grup yönetimi, ayrıntılarla harcama takibi ve kapsamlı analitik pano sunar.",
+            "Uygulama, güvenli kimlik doğrulama, profil yönetimi ve grup etkinlikleri için push bildirimleri sunar."
+        ]
+    },
+    {
+        "name": "VestHub",
+        "description": "VestHub, bir full-stack gayrimenkul uygulaması.",
+        "technologies": [
+            { "name": "React", "icon": "/technologies/reactjs.svg" },
+            { "name": "TypeScript", "icon": "/technologies/typescript.svg" },
+            { "name": "TailwindCSS", "icon": "/technologies/tailwindcss.svg" },
+            { "name": "Spring Boot", "icon": "/technologies/springboot.svg" },
+            { "name": "MySQL", "icon": "/technologies/mysql.svg" }
+        ],
+        "githubLink": "https://github.com/aliyigittas/vesthub",
+        "images": [
+            "/projects/vesthub/1.png",
+            "/projects/vesthub/2.png"
+        ],
+        "details": [
+            "VestHub, gayrimenkul mülk sahiplerinin potansiyel alıcılarla ve kiracılarla ile bağlantı kurmasını sağlayan bir uygulama.",
+            "Özellikler, harita ve kart görünümleriyle gelişmiş mülk arama, görsel ve açıklamalarla ayrıntılı mülk listeleri, randevu planlama ve daha fazlasını içerir.",
+            "Kullanıcılar, mülk listelerini ekleyebilir ve yönetebilir, favori mülkleri ekleyebilir ve profillerini iletişim bilgileriyle özelleştirebilir.",
+            "Uygulama, mülk onaylama ve yönetimi bulunan bir yönetici paneli içerir."
+        ]
+    },
+    {
+        "name": "LeafLife",
+        "description": "LeafLife, bitkilerin hastalıklarını tespit eden bir mobil uygulama.",
+        "youtubeLink": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        "technologies": [
+            { "name": "Flutter", "icon": "/technologies/flutter.svg" },
+            { "name": "Dart", "icon": "/technologies/dart.svg" },
+            { "name": "TensorFlow", "icon": "/technologies/tensorflow.svg" },
+            { "name": "Firebase", "icon": "/technologies/firebase.svg" }
+        ],
+        "githubLink": "https://github.com/aliyigittas/LeafLife",
+        "images": [
+            "/projects/leaflife/1.png",
+            "/projects/leaflife/2.png"
+        ],
+        "details": [
+            "LeafLife, kullanıcının telefonuna çekilen fotoğrafları makine öğrenimi algoritmaları ile analiz ederek bitkilerin hastalıklarını tespit eder.",
+            "Bu uygulama, Google Solution Challenge 2023 için geliştirildi ve çevresel koruma için teknolojinin yenilikçi kullanımını gösterdi."
+        ]
+    }
+]

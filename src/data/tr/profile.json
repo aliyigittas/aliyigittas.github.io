@@ -1,8 +1,8 @@
 {
   "name": "Ali Taş",
-  "title": "Computer Engineer",
+  "title": "Bilgisayar Mühendisi",
   "location": "İstanbul, Türkiye",
-  "description": "A computer engineering student at Kadir Has University. Interested in full-stack development, mobile apps, and emerging technologies.",
+  "description": "Full-stack geliştirme, mobil uygulamalar ve yeni teknolojiler ile ilgileniyorum.",
   "image": "/profile.jpg",
   "socials": [
     {

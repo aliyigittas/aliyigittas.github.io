@@ -1,16 +1,21 @@
 import TechnologyPill from "./TechnologyPill";
-import projects from "../data/projects.json";
+import projectsEn from "../data/en/projects.json";
+import projectsTr from "../data/tr/projects.json";
 import { motion } from "framer-motion";
 import { SquareArrowOutUpRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import i18n from "../i18n";
 
 function Projects() {
+  const { t } = useTranslation();
+  const projects = i18n.language === "en" ? projectsEn : projectsTr;
   return (
     <section id="projects" className="px-4 py-12 max-w-7xl mx-auto">
       <h3 className="text-4xl text-center mb-6 text-blue-500">
-        Featured Projects (Open Source)
+        {t("featured-projects")}
       </h3>
       <p className="text-center text-gray-600 dark:text-gray-400 mb-12">
-        I've worked on a variety of projects.
+        {t("projects-description")}
       </p>
 
       <div className="space-y-6 max-w-7xl mx-auto select-none">
@@ -40,7 +45,7 @@ function Projects() {
                       className="flex flex-row gap-2 items-center w-fit"
                     >
                       <p className="italic text-sm text-gray-500 dark:text-gray-400">
-                        View on GitHub
+                        {t("view-on-github")}
                       </p>
                       <SquareArrowOutUpRight className="w-fit h-3 text-gray-500 dark:text-gray-400" />
                     </a>
@@ -97,7 +102,7 @@ function Projects() {
             className="flex flex-row gap-2 items-center w-fit hover:text-blue-500 hover:scale-105 transition-all duration-400"
           >
           <p className="italic text-sm text-gray-500 dark:text-gray-400">
-            View all my open source projects on GitHub
+            {t("view-all-projects")}
             </p>
             <SquareArrowOutUpRight className="w-fit h-3 text-gray-500 dark:text-gray-400" />
           </a>

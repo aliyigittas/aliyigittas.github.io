@@ -7,8 +7,10 @@ import Skills from "./components/Skills";
 import Topbar from "./components/Topbar";
 import { motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const Portfolio = () => {
+  const { t } = useTranslation();
   const [currentSection, setCurrentSection] = useState("profile");
 
   const scrollToSection = (sectionId: string) => {
@@ -63,7 +65,7 @@ const Portfolio = () => {
               }}
             >
               <div className="flex flex-row items-center gap-2">
-                <p className="text-sm font-bold">View My Experience</p>
+                <p className="text-sm font-bold">{t("view-my-experience")}</p>
                 <ArrowDown className="w-6 h-6" />
               </div>
             </motion.button>
