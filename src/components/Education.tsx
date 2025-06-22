@@ -5,7 +5,7 @@ function Education() {
     return (
         <section id="education" className="px-4 py-12">
             <h3 className="text-4xl text-center mb-6 text-blue-500">Education</h3>
-            <p className="text-center text-gray-600 dark:text-gray-400 mb-12">My education journey so far.</p>
+            <p className="text-center text-gray-600 dark:text-gray-400 mb-12"></p>
             <div className="space-y-6 max-w-7xl mx-auto">
                 {education.map((education, i) => (
                     <motion.div

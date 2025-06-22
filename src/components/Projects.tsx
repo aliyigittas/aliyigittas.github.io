@@ -89,6 +89,19 @@ function Projects() {
             </div>
           </motion.div>
         ))}
+        <div className="flex flex-row gap-2 justify-end mt-6">
+          <a
+            href="https://github.com/aliyigittas?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex flex-row gap-2 items-center w-fit hover:text-blue-500 hover:scale-105 transition-all duration-400"
+          >
+          <p className="italic text-sm text-gray-500 dark:text-gray-400">
+            View all my open source projects on GitHub
+            </p>
+            <SquareArrowOutUpRight className="w-fit h-3 text-gray-500 dark:text-gray-400" />
+          </a>
+        </div>
       </div>
     </section>
   );
