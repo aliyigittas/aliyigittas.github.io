@@ -1,6 +1,6 @@
 [
     {
-        "name": "Multimodal Geri Bildirim ile CPR Eğiticisi",
+        "name": "CPR Trainer with Multimodal Feedback",
         "description": "Unity ile geliştirilen bir CPR eğiticisi uygulaması.",
         "technologies": [
             { "name": "Unity", "icon": "/technologies/unity.svg" },
@@ -24,7 +24,7 @@
         ],
         "details": [
             "Bu proje, görsel, ses ve haptic geri bildirimleri birleştirerek gerçekçi bir CPR eğitimi deneyimi sağlamayı amaçlıyor.",
-            "Kullanıcının kol konumunu Mediapipe ile algılanır ve kullanıcıya kol konumuna göre geri bildirim verilir.",
+            "Kullanıcının kol pozisyonu Mediapipe ile algılanır ve bu pozisyonun doğruluğuna göre geri bildirim verilir.",
             "Sistem, kullanıcının göğüs sıkıştırma derinliği ve hızına göre gerçek zamanlı geri bildirim verir.",
             "Sistem için kullanıcı dostu bir web arayüzü geliştirildi.",
             "Kullanıcılara yapay zeka destekli gelişim önerileri sunulur."
@@ -90,7 +90,7 @@
             "/projects/leaflife/2.png"
         ],
         "details": [
-            "LeafLife, kullanıcının telefonuna çekilen fotoğrafları makine öğrenimi algoritmaları ile analiz ederek bitkilerin hastalıklarını tespit eder.",
+            "LeafLife, kullanıcının telefonundan çekilen fotoğrafları makine öğrenimi algoritmaları ile analiz ederek bitkilerin hastalıklarını tespit eder.",
             "Bu uygulama, Google Solution Challenge 2023 için geliştirildi ve çevresel koruma için teknolojinin yenilikçi kullanımını gösterdi."
         ]
     }

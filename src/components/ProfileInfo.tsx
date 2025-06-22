@@ -83,6 +83,7 @@ function ProfileInfo() {
         <div className="mt-6 flex flex-row gap-2">
           {profile.socials.map((social) => (
             <a
+              key={social.name}
               href={social.link}
               target="_blank"
               rel="noopener noreferrer"

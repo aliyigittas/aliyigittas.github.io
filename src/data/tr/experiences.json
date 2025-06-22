@@ -29,7 +29,7 @@
     {
       "title": "Öğrenci Asistan",
       "link": "https://www.khas.edu.tr/",
-      "company": "Kadir Has University",
+      "company": "Kadir Has Üniversitesi",
       "companyIcon": "/companies/khas.png",
       "location": "İstanbul, Türkiye",
       "period": "Ekim 2023 - Temmuz 2024",
@@ -68,7 +68,7 @@
       "location": "Kadir Has Üniversitesi",
       "period": "Ocak 2023 - Haziran 2025",
       "description": [
-        "Multimodal Geri Bildirim ile CPR Eğiticisi (CPR Trainer with Multimodal Feedback) adlı mezuniyet projemi geliştirdim.",
+        "Takım arkadaşlarımla birlikte CPR Trainer with Multimodal Feedback adlı mezuniyet projemi geliştirdim.",
         "Bu proje IEEE World Haptics 2023 Konferansında Delft, Hollanda'da sunulmak üzere kabul edildi."
       ],
       "technologies": [

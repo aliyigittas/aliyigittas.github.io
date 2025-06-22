@@ -249,6 +249,7 @@ const Topbar = ({ onSectionChange, currentSection }: TopbarProps) => {
   return (
     <AnimatePresence>
       <motion.nav
+        key="topbar"
         initial={hasMounted.current ? false : { y: -100 }}
         animate={{ y: 0 }}
         exit={{ y: -100 }}
