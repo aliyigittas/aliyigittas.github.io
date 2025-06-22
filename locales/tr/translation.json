@@ -1,0 +1,21 @@
+{
+    "greeting": "Merhaba, ben",
+    "profile": "Profil",
+    "experience": "Deneyim",
+    "skills": "Yetenekler",
+    "projects": "Projeler",
+    "education": "Eğitim",
+    "view-cv": "CV'yi Görüntüle",
+    "experience-description": "Profesyonel yolculuğum",
+    "skills-description": "İşte kullandığım teknolojiler.",
+    "featured-projects": "Öne Çıkan Projeler",
+    "projects-description": "İşte açık kaynaklı öne çıkan projelerim.",
+    "view-all-projects": "GitHub'da tüm açık kaynaklı projelerimi görüntüle",
+    "view-on-github": "GitHub'da görüntüle",
+    "language": "Dil",
+    "theme": "Tema",
+    "light": "Açık",
+    "dark": "Koyu",
+    "system": "Sistem",
+    "view-my-experience": "Deneyimlerimi Görüntüle"
+}
