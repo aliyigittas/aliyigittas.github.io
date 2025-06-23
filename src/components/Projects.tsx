@@ -19,7 +19,10 @@ function Projects() {
       </p>
 
       <div className="space-y-6 max-w-7xl mx-auto select-none">
-        {projects.map((project, i) => (
+        {projects.map((project, i) => {
+          const images = project.images?.filter(Boolean) || [];
+          const isSingleImage = images.length === 1;
+          return (
           <motion.div
             key={i}
             initial={{ opacity: 0, y: 20 }}
@@ -28,8 +31,8 @@ function Projects() {
             transition={{ duration: 0.4, delay: i * 0.1 }}
             className="border border-gray-100 dark:border-gray-800 hover:border-blue-500 rounded-xs p-6 bg-gray-100 dark:bg-gray-900 hover:scale-103 transition-all duration-400"
           >
-            <div className="flex flex-row gap-4">
-              <div className="flex flex-col justify-between flex-1">
+            <div className="flex flex-col sm:flex-row gap-4">
+              <div className="flex flex-col justify-between flex-1 order-last sm:order-1">
                 <div className="space-y-2">
                   <h4 className="text-xl font-mono font-bold">
                     {project.name}
@@ -81,19 +84,22 @@ function Projects() {
                 </div>
               </div>
 
-              <div className="flex flex-col gap-2 items-center justify-center">
-                {project.images?.map((image, idx) => (
+              <div className="flex flex-row sm:flex-col gap-2 justify-center items-center sm:w-fit sm:order-2">
+                {images.map((image, idx) => (
                   <img
                     src={image}
                     alt=""
-                    className="max-w-64 max-h-64 rounded-xs"
+                    className={`${isSingleImage ? 'w-full' : 'w-46'} h-46 sm:max-w-full sm:max-h-64 sm:w-fit sm:h-fit object-contain rounded-xs`}
                     key={idx}
                   />
                 ))}
               </div>
             </div>
           </motion.div>
-        ))}
+          );
+        })}
+                
+        
         <div className="flex flex-row gap-2 justify-end mt-6">
           <a
             href="https://github.com/aliyigittas?tab=repositories"

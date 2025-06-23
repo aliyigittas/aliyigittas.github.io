@@ -42,8 +42,7 @@
         ],
         "githubLink": "https://github.com/LP-Soft/SplitTogether",
         "images": [
-            "/projects/splittogether/1.png",
-            "/projects/splittogether/2.png"
+            "/projects/splittogether/1.png"
         ],
         "details": [
             "SplitTogether's main purpose is to simplify group debts by automatically calculating and optimizing settlements between group members.",
@@ -86,8 +85,7 @@
         ],
         "githubLink": "https://github.com/aliyigittas/LeafLife",
         "images": [
-            "/projects/leaflife/1.png",
-            "/projects/leaflife/2.png"
+            "/projects/leaflife/1.png"
         ],
         "details": [
             "LeafLife is a mobile application that identifies plant diseases using machine learning algorithms to analyze photos taken on the user's phone.",

@@ -9,7 +9,7 @@ function ProfileInfo() {
   const { t } = useTranslation();
   const profile = i18n.language === "en" ? profileEn : profileTr;
   return (
-    <section className="flex flex-col items-center text-center justify-center h-screen pb-16">
+    <section className="flex flex-col items-center text-center justify-start sm:justify-center h-screen pt-10 sm:pt-0 mt-10 sm:mt-0">
       <div className="relative">
         <motion.img
           initial={{ opacity: 0, scale: 0.9 }}
@@ -17,7 +17,7 @@ function ProfileInfo() {
           transition={{ duration: 0.6 }}
           src={profile.image}
           alt={profile.name}
-          className="w-44 h-44 rounded-full mb-6"
+          className="w-32 h-32 sm:w-44 sm:h-44 rounded-full mb-6 transition-all duration-300 ease-in-out"
         />
         <div
           className="absolute top-0 left-0 w-full h-full flex items-end justify-end"
@@ -33,7 +33,7 @@ function ProfileInfo() {
             ease: "linear",
             times: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 1],
           }}
-          className="text-5xl justify-end items-end flex mb-8">
+          className="text-4xl sm:text-5xl justify-end items-end flex mb-8">
             👋
           </motion.p>
         </div>
@@ -43,7 +43,7 @@ function ProfileInfo() {
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
-        className="text-6xl font-mono"
+        className="text-4xl sm:text-6xl font-mono transition-all duration-300 ease-in-out"
       >
         {t("greeting")} <span className="text-blue-500">{profile.name}</span>!
       </motion.h2>

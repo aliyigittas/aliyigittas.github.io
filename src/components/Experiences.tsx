@@ -33,7 +33,7 @@ function Experiences() {
                 rel="noopener noreferrer"
                 className="ml-auto"
               >
-                <img src={job.companyIcon} alt={""} className="w-fit h-12" />
+                <img src={job.companyIcon} alt={""} className="w-14 h-14 object-contain" />
               </a>
             </div>
             <div className="">

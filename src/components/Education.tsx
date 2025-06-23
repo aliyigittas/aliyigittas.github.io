@@ -24,7 +24,7 @@ function Education() {
                         <div className="flex flex-row gap-2 items-center mb-2 w-full">
                             <h4 className="text-xl font-mono font-bold">{education.school}</h4>
                             <a href={education.link} target="_blank" rel="noopener noreferrer" className="ml-auto">
-                                <img src={education.icon} alt={""} className="w-fit h-12" />
+                                <img src={education.icon} alt={""} className="w-12 h-12 sm:w-14 sm:h-14 object-contain" />
                             </a>
                         </div>
                             <div className="text-sm text-gray-500 dark:text-gray-400 flex justify-between mt-2">
