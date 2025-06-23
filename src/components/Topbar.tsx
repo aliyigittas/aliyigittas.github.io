@@ -7,6 +7,7 @@ import {
   Moon,
   Laptop,
   Sun,
+  Smartphone,
 } from "lucide-react";
 import { useTheme } from "../context/theme-context";
 import { useTranslation } from "react-i18next";
@@ -75,15 +76,31 @@ const Topbar = ({ onSectionChange, currentSection }: TopbarProps) => {
     hasMounted.current = true;
   }, []);
 
+  const handleSectionClick = (sectionId: string) => {
+    const ANIMATION_DURATION = 250; // ms – keep in sync with motion.div transition
+
+    // Always close any open overlays first so the page layout is final
+    setIsMobileMenuOpen(false);
+    setIsSettingsOpen(false);
+
+    // If the mobile menu is currently open, wait for the collapse animation
+    // to finish before scrolling. Otherwise, scroll immediately.
+    if (isMobileMenuOpen) {
+      setTimeout(() => {
+        onSectionChange(sectionId);
+      }, ANIMATION_DURATION);
+    } else {
+      onSectionChange(sectionId);
+    }
+  };
+
   const NavLinks = () => (
     <div className="relative flex space-x-10">
       {sections.map((section) => (
         <button
           key={section.id}
           onClick={() => {
-            onSectionChange(section.id);
-            setIsMobileMenuOpen(false);
-            setIsSettingsOpen(false);
+            handleSectionClick(section.id);
           }}
           className={`relative text-base font-semibold text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer`}
         >
@@ -106,9 +123,7 @@ const Topbar = ({ onSectionChange, currentSection }: TopbarProps) => {
         <button
           key={section.id}
           onClick={() => {
-            onSectionChange(section.id);
-            setIsMobileMenuOpen(false);
-            setIsSettingsOpen(false);
+            handleSectionClick(section.id);
           }}
           className={`text-left w-full text-base font-semibold text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer`}
         >
@@ -121,15 +136,24 @@ const Topbar = ({ onSectionChange, currentSection }: TopbarProps) => {
   const ThemeToggleSlider = ({ isMobile = false }: { isMobile?: boolean }) => {
     const themes = [
       { id: "light", label: t("light"), icon: <Sun className="w-4 h-4" /> },
-      { id: "system", label: t("system"), icon: <Laptop className="w-4 h-4" /> },
+      { id: "system", label: t("system"), icon: isMobile ? <Smartphone className="w-4 h-4" /> : <Laptop className="w-4 h-4" /> },
       { id: "dark", label: t("dark"), icon: <Moon className="w-4 h-4" /> },
     ];
 
     const currentIndex = themes.findIndex((t) => t.id === theme);
+    const prevIndexRef = useRef(currentIndex);
+    const prevIndex = prevIndexRef.current;
+    useEffect(() => {
+      prevIndexRef.current = currentIndex;
+    }, [currentIndex]);
     const sliderWidth = isMobile ? "100%" : "280px";
 
     return (
-      <div className="space-y-3">
+      <div
+        className="space-y-3"
+        onMouseDown={(e) => e.stopPropagation()}
+        onClick={(e) => e.stopPropagation()}
+      >
         <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">
           {t("theme")}
         </p>
@@ -142,7 +166,10 @@ const Topbar = ({ onSectionChange, currentSection }: TopbarProps) => {
             layoutId="theme-slider-indicator"
             className="absolute inset-1 bg-white dark:bg-black rounded-full shadow-sm"
             style={{
-              width: `calc(${100 / themes.length}% - 8px)`,
+              width: `calc(${100 / themes.length}% - 8px)` ,
+            }}
+            initial={{
+              left: `calc(${(prevIndex * 100) / themes.length}% + 4px)`,
             }}
             animate={{
               left: `calc(${(currentIndex * 100) / themes.length}% + 4px)`,
@@ -193,10 +220,19 @@ const Topbar = ({ onSectionChange, currentSection }: TopbarProps) => {
     ];
 
     const currentIndex = languages.findIndex((l) => l.id === i18n.language);
+    const prevLangIndexRef = useRef(currentIndex);
+    const prevLangIndex = prevLangIndexRef.current;
+    useEffect(() => {
+      prevLangIndexRef.current = currentIndex;
+    }, [currentIndex]);
     const sliderWidth = isMobile ? "100%" : "280px";
 
     return (
-      <div className="space-y-3">
+      <div
+        className="space-y-3"
+        onMouseDown={(e) => e.stopPropagation()}
+        onClick={(e) => e.stopPropagation()}
+      >
         <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">
           {t("language")}
         </p>
@@ -208,7 +244,10 @@ const Topbar = ({ onSectionChange, currentSection }: TopbarProps) => {
             layoutId="language-slider-indicator"
             className="absolute inset-1 bg-white dark:bg-black rounded-full shadow-sm"
             style={{
-              width: `calc(${100 / languages.length}% - 8px)`,
+              width: `calc(${100 / languages.length}% - 8px)` ,
+            }}
+            initial={{
+              left: `calc(${(prevLangIndex * 100) / languages.length}% + 4px)`,
             }}
             animate={{
               left: `calc(${(currentIndex * 100) / languages.length}% + 4px)`,
@@ -273,7 +312,7 @@ const Topbar = ({ onSectionChange, currentSection }: TopbarProps) => {
               {/* Name (Mobile) */}
               <p
                 className="lg:hidden mx-auto font-bold text-lg text-gray-800 dark:text-gray-200 cursor-pointer transition-colors hover:text-blue-600 dark:hover:text-blue-400"
-                onClick={() => onSectionChange("profile")}
+                onClick={() => handleSectionClick("profile")}
               >
                 Ali Taş
               </p>
@@ -283,7 +322,7 @@ const Topbar = ({ onSectionChange, currentSection }: TopbarProps) => {
             <div className="hidden lg:flex items-center space-x-12 justify-start flex-1">
               <p
                 className="text-lg font-bold text-gray-800 dark:text-gray-200 cursor-pointer transition-colors hover:text-blue-600 dark:hover:text-blue-400"
-                onClick={() => onSectionChange("profile")}
+                onClick={() => handleSectionClick("profile")}
               >
                 Ali Taş
               </p>

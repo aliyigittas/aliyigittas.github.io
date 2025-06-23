@@ -67,7 +67,7 @@ function ProfileInfo() {
       transition={{ delay: 0.4 }}
       className="mt-4 flex flex-row gap-2 min-w-fit"
       >
-        <a href={profile.cv} target="_blank" rel="noopener noreferrer" className="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded text-black dark:text-white">
+        <a href={profile.cv} target="_blank" rel="noopener noreferrer" className="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded text-black dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-300 ease-in-out hover:scale-105">
           <div className="flex flex-row gap-2 items-center justify-center">
             <p>{t("view-cv")}</p>
             <SquareArrowOutUpRight className="w-4 h-4" />
@@ -87,7 +87,7 @@ function ProfileInfo() {
               href={social.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded text-black dark:text-white"
+              className="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded text-black dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-300 ease-in-out"
             >
               <img
                 src={social.icon}
