@@ -41,7 +41,7 @@ function Experiences() {
                 href={job.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-row gap-2 items-center w-fit"
+                className="flex flex-row gap-1 items-center w-fit"
               >
                 <p className="italic text-sm text-gray-500 dark:text-gray-400">{job.company}</p>
                 <SquareArrowOutUpRight className="w-fit h-3 text-gray-500 dark:text-gray-400" />

@@ -31,8 +31,8 @@ function Projects() {
             transition={{ duration: 0.4, delay: i * 0.1 }}
             className="border border-gray-100 dark:border-gray-800 hover:border-blue-500 rounded-xs p-6 bg-gray-100 dark:bg-gray-900 hover:scale-103 transition-all duration-400"
           >
-            <div className="flex flex-col sm:flex-row gap-4">
-              <div className="flex flex-col justify-between flex-1 order-last sm:order-1">
+            <div className="flex flex-col md:flex-row gap-4">
+              <div className="flex flex-col justify-between flex-1 order-last md:order-1">
                 <div className="space-y-2">
                   <h4 className="text-xl font-mono font-bold">
                     {project.name}
@@ -41,12 +41,14 @@ function Projects() {
                     <span>{project.description}</span>
                   </div>
                   {project.githubLink && (
+                    
                     <a
                       href={project.githubLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex flex-row gap-2 items-center w-fit"
+                      className="flex flex-row gap-1 items-center w-fit"
                     >
+                      <i className="bi bi-github text-gray-500 dark:text-gray-400"></i>
                       <p className="italic text-sm text-gray-500 dark:text-gray-400">
                         {t("view-on-github")}
                       </p>
@@ -58,8 +60,9 @@ function Projects() {
                       href={project.youtubeLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex flex-row gap-2 items-center w-fit"
+                      className="flex flex-row gap-1 items-center w-fit"
                     >
+                      <i className="bi bi-youtube text-gray-500 dark:text-gray-400"></i>
                       <p className="italic text-sm text-gray-500 dark:text-gray-400">Youtube</p>
                       <SquareArrowOutUpRight className="w-fit h-3 text-gray-500 dark:text-gray-400" />
                     </a>
@@ -84,12 +87,12 @@ function Projects() {
                 </div>
               </div>
 
-              <div className="flex flex-row sm:flex-col gap-2 justify-center items-center sm:w-fit sm:order-2">
+              <div className="flex flex-row md:flex-col gap-2 justify-center items-center md:w-fit md:order-2">
                 {images.map((image, idx) => (
                   <img
                     src={image}
                     alt=""
-                    className={`${isSingleImage ? 'w-full' : 'w-46'} h-46 sm:max-w-full sm:max-h-64 sm:w-fit sm:h-fit object-contain rounded-xs`}
+                    className={`${isSingleImage ? 'w-full' : 'w-46'} h-46 md:max-w-full md:max-h-64 md:w-fit md:h-fit object-contain rounded-xs`}
                     key={idx}
                   />
                 ))}

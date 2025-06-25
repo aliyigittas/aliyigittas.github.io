@@ -42,8 +42,7 @@
         ],
         "githubLink": "https://github.com/LP-Soft/SplitTogether",
         "images": [
-            "/projects/splittogether/1.png",
-            "/projects/splittogether/2.png"
+            "/projects/splittogether/1.png"
         ],
         "details": [
             "SplitTogether, grup üyeleri arasındaki harcamaları otomatik olarak hesaplayarak ve optimize ederek grup borçlarını basitleştirmeyi amaçlıyor.",
@@ -86,8 +85,7 @@
         ],
         "githubLink": "https://github.com/aliyigittas/LeafLife",
         "images": [
-            "/projects/leaflife/1.png",
-            "/projects/leaflife/2.png"
+            "/projects/leaflife/1.png"
         ],
         "details": [
             "LeafLife, kullanıcının telefonundan çekilen fotoğrafları makine öğrenimi algoritmaları ile analiz ederek bitkilerin hastalıklarını tespit eder.",
