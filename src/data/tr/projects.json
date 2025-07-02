@@ -76,7 +76,7 @@
     {
         "name": "LeafLife",
         "description": "LeafLife, bitkilerin hastalıklarını tespit eden bir mobil uygulama.",
-        "youtubeLink": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        "youtubeLink": "https://www.youtube.com/watch?v=1rv9RwHnPaI",
         "technologies": [
             { "name": "Flutter", "icon": "/technologies/flutter.svg" },
             { "name": "Dart", "icon": "/technologies/dart.svg" },
