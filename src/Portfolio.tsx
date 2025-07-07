@@ -52,10 +52,10 @@ const Portfolio = () => {
       <div className="pt-12">
         <section id="profile" className="flex flex-col justify-between min-h-screen">
           <ProfileInfo />
-          <div className="flex justify-center mb-4 sticky bottom-8">
+          <div className="flex justify-end md:justify-center pr-4 md:pr-0 mb-4 sticky bottom-8">
             <motion.button
               onClick={() => scrollToSection("experience")}
-              className="bg-blue-500 text-white px-4 py-2 rounded-xs flex flex-row items-center gap-2 cursor-pointer"
+              className="bg-blue-500 text-white px-2 md:px-4 py-2 rounded-xs flex flex-row items-center gap-1 md:gap-2 cursor-pointer"
               animate={{ y: [0, -10, 0, -10, 0] }}
               transition={{
                 duration: 4,
@@ -64,9 +64,9 @@ const Portfolio = () => {
                 ease: "easeInOut",
               }}
             >
-              <div className="flex flex-row items-center gap-2">
-                <p className="text-sm font-bold">{t("view-my-experience")}</p>
-                <ArrowDown className="w-6 h-6" />
+              <div className="flex flex-row items-center gap-1 md:gap-2">
+                <p className="hidden md:block text-sm font-bold">{t("view-my-experience")}</p>
+                <ArrowDown className="w-4 h-4 md:w-6 md:h-6" />
               </div>
             </motion.button>
           </div>

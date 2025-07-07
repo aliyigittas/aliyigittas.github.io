@@ -34,6 +34,10 @@ const Topbar = ({ onSectionChange, currentSection }: TopbarProps) => {
     { id: "education", label: t("education") },
   ];
 
+  useEffect(() => {
+    handleSectionClick("profile");
+  }, []);
+
   // Close settings when clicking outside OR when the user scrolls away.
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {

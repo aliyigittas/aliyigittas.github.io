@@ -31,8 +31,8 @@ function Projects() {
             transition={{ duration: 0.4, delay: i * 0.1 }}
             className="border border-gray-100 dark:border-gray-800 hover:border-blue-500 rounded-xs p-6 bg-gray-100 dark:bg-gray-900 hover:scale-103 transition-all duration-400"
           >
-            <div className="flex flex-col md:flex-row gap-4">
-              <div className="flex flex-col justify-between flex-1 order-last md:order-1">
+            <div className="flex flex-col xl:flex-row gap-4">
+              <div className="flex flex-col justify-between flex-1 order-last xl:order-1">
                 <div className="space-y-2">
                   <h4 className="text-xl font-mono font-bold">
                     {project.name}
@@ -87,12 +87,12 @@ function Projects() {
                 </div>
               </div>
 
-              <div className="flex flex-row md:flex-col gap-2 justify-center items-center md:w-fit md:order-2">
+              <div className="flex flex-row xl:flex-col gap-2 justify-center items-center xl:w-fit xl:order-2">
                 {images.map((image, idx) => (
                   <img
                     src={image}
                     alt=""
-                    className={`${isSingleImage ? 'w-full' : 'w-46'} h-46 md:max-w-full md:max-h-64 md:w-fit md:h-fit object-contain rounded-xs`}
+                    className={`${isSingleImage ? 'w-full' : 'w-46'} h-46 xl:max-w-full xl:max-h-64 xl:w-fit xl:h-fit object-contain rounded-xs`}
                     key={idx}
                   />
                 ))}
