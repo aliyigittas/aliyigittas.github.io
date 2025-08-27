@@ -1,0 +1,177 @@
+import emailjs from "@emailjs/browser";
+import { motion } from "framer-motion";
+import { useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+
+export default function Contact() {
+  const { t } = useTranslation();
+  const form = useRef<HTMLFormElement>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  
+  const SERVICE_ID = import.meta.env.VITE_SERVICE_ID;
+  const TEMPLATE_ID = import.meta.env.VITE_TEMPLATE_ID;
+  const PUBLIC_KEY = import.meta.env.VITE_PUBLIC_KEY;
+
+  const sendEmail = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setSubmitStatus('idle');
+
+    emailjs
+      .send(
+        SERVICE_ID,
+        TEMPLATE_ID,
+        {
+          time: new Date().toLocaleString(),
+          name: form.current?.user_name.value,
+          email: form.current?.user_email.value,
+          message: form.current?.message.value,
+        },
+        {
+          publicKey: PUBLIC_KEY,
+        }
+      )
+      .then(
+        () => {
+          console.log("SUCCESS!");
+          setSubmitStatus('success');
+          setIsSubmitting(false);
+          if (form.current) {
+            form.current.reset();
+          }
+          // Reset status after 5 seconds
+          setTimeout(() => setSubmitStatus('idle'), 5000);
+        },
+        (error) => {
+          console.log("FAILED...", error.text);
+          setSubmitStatus('error');
+          setIsSubmitting(false);
+          // Reset status after 5 seconds
+          setTimeout(() => setSubmitStatus('idle'), 5000);
+        }
+      );
+  };
+
+  return (
+    <section className="px-4 py-12 max-w-7xl mx-auto" id="contact">
+      <h3 className="text-4xl text-center mb-6 text-blue-500">
+        {t("contact")}
+      </h3>
+      <p className="text-center text-gray-600 dark:text-gray-400 mb-12">
+        {t("contact-description")}
+      </p>
+      <div className="flex justify-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.4, delay: 0.1 }}
+          className="w-full max-w-2xl border border-gray-100 dark:border-gray-800 hover:border-blue-500 rounded-xs p-6 bg-gray-100 dark:bg-gray-900 hover:scale-103 transition-all duration-400"
+        >
+          <form ref={form} onSubmit={sendEmail} className="space-y-6">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                {t("name")}
+              </label>
+              <input
+                type="text"
+                name="user_name"
+                required
+                className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xs bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                placeholder={t("name")}
+              />
+            </div>
+            
+            <div>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                {t("email")}
+              </label>
+              <input
+                type="email"
+                name="user_email"
+                required
+                className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xs bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                placeholder={t("email")}
+              />
+            </div>
+            
+            <div>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                {t("message")}
+              </label>
+              <textarea
+                name="message"
+                required
+                rows={5}
+                className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xs bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 resize-none"
+                placeholder={t("message")}
+              />
+            </div>
+            
+            {/* Status Messages */}
+            {submitStatus === 'success' && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="p-4 bg-green-100 dark:bg-green-900 border border-green-300 dark:border-green-700 rounded-xs"
+              >
+                <p className="text-green-800 dark:text-green-200 text-center">
+                  {t("message-sent")}
+                </p>
+              </motion.div>
+            )}
+            
+            {submitStatus === 'error' && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="p-4 bg-red-100 dark:bg-red-900 border border-red-300 dark:border-red-700 rounded-xs"
+              >
+                <p className="text-red-800 dark:text-red-200 text-center">
+                  {t("message-failed")}
+                </p>
+              </motion.div>
+            )}
+            
+            <div className="flex justify-center">
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className={`px-8 py-3 font-medium rounded-xs focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-100 dark:focus:ring-offset-gray-900 transition-all duration-300 ${
+                  isSubmitting
+                    ? 'bg-gray-400 dark:bg-gray-600 text-white cursor-not-allowed'
+                    : 'bg-blue-500 text-white hover:bg-blue-600 transform hover:scale-105 cursor-pointer'
+                }`}
+              >
+                {isSubmitting ? (
+                  <div className="flex items-center gap-2">
+                    <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
+                      <circle
+                        className="opacity-25"
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                        fill="none"
+                      />
+                      <path
+                        className="opacity-75"
+                        fill="currentColor"
+                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                      />
+                    </svg>
+                    {t("sending")}
+                  </div>
+                ) : (
+                  t("send")
+                )}
+              </button>
+            </div>
+          </form>
+        </motion.div>
+      </div>
+    </section>
+  );
+}

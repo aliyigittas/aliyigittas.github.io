@@ -8,6 +8,7 @@ import Topbar from "./components/Topbar";
 import { motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import Contact from "./components/Contact";
 
 const Portfolio = () => {
   const { t } = useTranslation();
@@ -23,7 +24,7 @@ const Portfolio = () => {
 
   // Update currentSection based on scroll position, so nav highlighting works.
   useEffect(() => {
-    const sections = ["profile", "experience", "skills", "projects", "education"];
+    const sections = ["profile", "experience", "skills", "projects", "education", "contact"];
 
     const handleScroll = () => {
       const scrollY = window.scrollY + window.innerHeight / 3;
@@ -82,6 +83,9 @@ const Portfolio = () => {
         </section>
         <section id="education">
           <Education />
+        </section>
+        <section id="contact">
+          <Contact />
         </section>
       </div>
     </main>
