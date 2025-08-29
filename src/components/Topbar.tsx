@@ -32,6 +32,7 @@ const Topbar = ({ onSectionChange, currentSection }: TopbarProps) => {
     { id: "skills", label: t("skills") },
     { id: "projects", label: t("projects") },
     { id: "education", label: t("education") },
+    { id: "contact", label: t("contact") },
   ];
 
   useEffect(() => {

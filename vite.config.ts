@@ -8,6 +8,7 @@ export default defineConfig({
   server: {
     host: true,
     open: true,
+    allowedHosts: ['localhost', '127.0.0.1', '0.0.0.0', 'aliyigittas.local'],
   },
   plugins: [react(), tailwindcss()],
 })

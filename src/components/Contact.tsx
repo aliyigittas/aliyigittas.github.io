@@ -16,6 +16,7 @@ export default function Contact() {
 
   const [buttonPosition, setButtonPosition] = useState({ x: 0, y: 0 });
   const [hasMoved, setHasMoved] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   
@@ -29,6 +30,18 @@ export default function Contact() {
     setCaptchaValue(value);
   };
 
+  // Mobile detection
+  useEffect(() => {
+    const checkIsMobile = () => {
+      setIsMobile(window.innerWidth < 768); // Tablet ve mobil için 768px altı
+    };
+
+    checkIsMobile();
+    window.addEventListener('resize', checkIsMobile);
+
+    return () => window.removeEventListener('resize', checkIsMobile);
+  }, []);
+
   // Reset captcha and button position when language or theme changes
   useEffect(() => {
     setCaptchaValue(null);
@@ -38,8 +51,8 @@ export default function Contact() {
 
   // Button runaway logic - escape horizontally on hover over original position
   const handleButtonAreaHover = () => {
-    if (!captchaValue) {
-      // Always move button to a new random position when hovered
+    if (!captchaValue && !isMobile) {
+      // Only move button on desktop/tablet, disable on mobile
       const moveDirection = Math.random() > 0.5 ? -1 : 1;
       const newX = moveDirection * (200 + Math.random() * 100); // Random distance between 200-300px
       setButtonPosition({ x: newX, y: 0 });
@@ -157,7 +170,7 @@ export default function Contact() {
             <div className="flex flex-row">
               <motion.div
                 animate={{
-                  rotate: !captchaValue && hasMoved ? [0, 2, -2, 0] : 0
+                  rotate: !captchaValue && hasMoved && !isMobile ? [0, 2, -2, 0] : 0
                 }}
                 transition={{
                   duration: 0.3,
@@ -177,7 +190,7 @@ export default function Contact() {
               </motion.div>
               <motion.div
                 animate={{
-                  x: !captchaValue && hasMoved ? [0, 10, -10, 0] : 0  //shake left and right
+                  x: !captchaValue && hasMoved && !isMobile ? [0, 10, -10, 0] : 0  //shake left and right
                 }}
                 transition={{
                   duration: 0.5,
@@ -185,8 +198,8 @@ export default function Contact() {
                 }}
                 className="flex items-center justify-start"
               >
-                <ArrowLeft className={`w-8 h-8 ${!captchaValue && hasMoved ? 'text-red-500' : 'text-transparent'}`} />
-                <p className={`${!captchaValue && hasMoved ? 'text-red-500' : 'text-transparent'}`}>{t("please-verify")}</p>
+                <ArrowLeft className={`w-8 h-8 ${!captchaValue && hasMoved && !isMobile ? 'text-red-500' : 'text-transparent'}`} />
+                <p className={`${!captchaValue && hasMoved && !isMobile ? 'text-red-500' : 'text-transparent'}`}>{t("please-verify")}</p>
               </motion.div>
             </div>
             
@@ -217,14 +230,14 @@ export default function Contact() {
             
             <div className="flex justify-center">
               <div
-                className="relative px-12"
+                className={`relative ${isMobile ? 'p-4' : 'px-12'}`}
                 onMouseEnter={handleButtonAreaHover}
                 onMouseLeave={handleButtonAreaLeave}
               >
                 <motion.div
                   animate={{
-                    x: buttonPosition.x,
-                    y: buttonPosition.y,
+                    x: isMobile ? 0 : buttonPosition.x,
+                    y: isMobile ? 0 : buttonPosition.y,
                   }}
                   transition={{
                     type: "spring",
