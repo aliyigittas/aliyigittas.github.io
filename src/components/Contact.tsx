@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import ReCAPTCHA from "react-google-recaptcha";
 import { useTheme } from "../context/theme-context";
 import { ArrowLeft } from "lucide-react";
+import confetti from "canvas-confetti";
 
 export default function Contact() {
   const { t, i18n } = useTranslation();
@@ -18,7 +19,6 @@ export default function Contact() {
   const [hasMoved, setHasMoved] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const timeoutRef = useRef<number | null>(null);
 
   
   const SERVICE_ID = import.meta.env.VITE_SERVICE_ID;
@@ -29,6 +29,42 @@ export default function Contact() {
   const handleCaptcha = (value: string | null) => {
     console.log("Captcha value:", value);
     setCaptchaValue(value);
+    // When captcha is completed, return button to original position
+    if (value) {
+      setButtonPosition({ x: 0, y: 0 });
+      setHasMoved(false);
+    }
+  };
+
+  // Confetti celebration function
+  const triggerConfetti = () => {
+    // First burst from left
+    confetti({
+      particleCount: 100,
+      spread: 70,
+      origin: { x: 0.2, y: 0.6 },
+      colors: ['#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6']
+    });
+
+    // Second burst from right
+    setTimeout(() => {
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { x: 0.8, y: 0.6 },
+        colors: ['#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6']
+      });
+    }, 200);
+
+    // Final burst from center
+    setTimeout(() => {
+      confetti({
+        particleCount: 150,
+        spread: 100,
+        origin: { x: 0.5, y: 0.5 },
+        colors: ['#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6']
+      });
+    }, 400);
   };
 
   // Mobile detection
@@ -46,45 +82,39 @@ export default function Contact() {
   // Reset captcha and button position when language or theme changes
   useEffect(() => {
     setCaptchaValue(null);
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-      timeoutRef.current = null;
-    }
     setButtonPosition({ x: 0, y: 0 });
     setHasMoved(false);
   }, [i18n.language, resolvedTheme]);
 
+
+
   // Button runaway logic - escape within form boundaries
   const handleButtonAreaHover = () => {
     if (!captchaValue && !isMobile) {
-      // Clear any existing timeout
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current);
-        timeoutRef.current = null;
-      }
+      // Don't set hover state here - it's handled in the container
       
-      // Guaranteed minimum distance directions
+      // Form-safe directions - more upward movement allowed
       const directions = [
-        { x: -200, y: -60 },   // Up-left (larger)
-        { x: 200, y: -60 },    // Up-right (larger)
-        { x: -200, y: 60 },    // Down-left (larger)
-        { x: 200, y: 60 },     // Down-right (larger)
-        { x: -220, y: 0 },     // Left (larger)
-        { x: 220, y: 0 },      // Right (larger)
-        { x: 0, y: -80 },      // Up (larger)
-        { x: 0, y: 80 },       // Down (larger)
+        { x: -120, y: -70 },   // Up-left (higher)
+        { x: 120, y: -70 },    // Up-right (higher)
+        { x: -120, y: 25 },    // Down-left (less down)
+        { x: 120, y: 25 },     // Down-right (less down)
+        { x: -140, y: 0 },     // Left (same)
+        { x: 140, y: 0 },      // Right (same)
+        { x: 0, y: -80 },      // Up (much higher)
+        { x: 0, y: 30 },       // Down (less down)
       ];
       
       // Randomly select a direction
       const randomDirection = directions[Math.floor(Math.random() * directions.length)];
       
-      // Add significant randomness but maintain minimum distance
-      const randomX = randomDirection.x + (Math.random() - 0.5) * 50;
-      const randomY = randomDirection.y + (Math.random() - 0.5) * 40;
+      // Add minimal randomness to stay within form bounds
+      const randomX = randomDirection.x + (Math.random() - 0.5) * 30;
+      const randomY = randomDirection.y + (Math.random() - 0.5) * 20;
       
-      // Ensure minimum distance from center (at least 150px)
+      // Ensure minimum distance from center but keep within form
       const distance = Math.sqrt(randomX * randomX + randomY * randomY);
-      const minDistance = 150;
+      const minDistance = 100; // Reduced minimum distance
       
       let finalX = randomX;
       let finalY = randomY;
@@ -95,21 +125,16 @@ export default function Contact() {
         finalY = randomY * scale;
       }
       
+      // Clamp to safe form boundaries - more upward space, less downward
+      finalX = Math.max(-150, Math.min(150, finalX));
+      finalY = Math.max(-90, Math.min(35, finalY));
+      
       setButtonPosition({ x: finalX, y: finalY });
       setHasMoved(true);
-      
-      // Set timeout to return to original position after 1 seconds
-      timeoutRef.current = setTimeout(() => {
-        setButtonPosition({ x: 0, y: 0 });
-        setHasMoved(false);
-        timeoutRef.current = null;
-      }, 1000);
     }
   };
 
-  const handleButtonAreaLeave = () => {
-    // Don't reset when leaving the area - button stays escaped
-  };
+
 
 
   const sendEmail = (e: React.FormEvent<HTMLFormElement>) => {
@@ -140,13 +165,13 @@ export default function Contact() {
           if (form.current) {
             form.current.reset();
           }
-          // Clear timeout and reset button position and states
-          if (timeoutRef.current) {
-            clearTimeout(timeoutRef.current);
-            timeoutRef.current = null;
-          }
+          // Reset button position and states
           setButtonPosition({ x: 0, y: 0 });
           setHasMoved(false);
+          
+          // 🎉 TRIGGER CONFETTI CELEBRATION! 🎉
+          triggerConfetti();
+          
           // Reset status after 5 seconds
           setTimeout(() => setSubmitStatus('idle'), 5000);
         },
@@ -281,7 +306,6 @@ export default function Contact() {
               <div
                 className={`relative ${isMobile ? 'p-4 overflow-hidden w-full' : 'px-12'}`}
                 onMouseEnter={handleButtonAreaHover}
-                onMouseLeave={handleButtonAreaLeave}
               >
                 <motion.div
                   animate={{
@@ -302,32 +326,26 @@ export default function Contact() {
                     onMouseEnter={() => {
                       // When hovering over the moved button, escape again within bounds!
                       if (hasMoved && !captchaValue) {
-                        // Clear existing timeout since user is interacting
-                        if (timeoutRef.current) {
-                          clearTimeout(timeoutRef.current);
-                          timeoutRef.current = null;
-                        }
-                        
-                        // Move to a new position with guaranteed minimum distance
+                        // Move to a new position within form boundaries - more upward movement
                         const newDirections = [
-                          { x: -180, y: -70 },
-                          { x: 180, y: -70 },
-                          { x: -180, y: 70 },
-                          { x: 180, y: 70 },
-                          { x: -200, y: 0 },
-                          { x: 200, y: 0 },
-                          { x: 0, y: -90 },
-                          { x: 0, y: 90 },
+                          { x: -100, y: -60 },
+                          { x: 100, y: -60 },
+                          { x: -100, y: 20 },
+                          { x: 100, y: 20 },
+                          { x: -130, y: 0 },
+                          { x: 130, y: 0 },
+                          { x: 0, y: -70 },
+                          { x: 0, y: 25 },
                         ];
                         const newDirection = newDirections[Math.floor(Math.random() * newDirections.length)];
                         
-                        // Add randomness but ensure minimum distance
-                        const newX = newDirection.x + (Math.random() - 0.5) * 60;
-                        const newY = newDirection.y + (Math.random() - 0.5) * 50;
+                        // Add minimal randomness to stay in bounds
+                        const newX = newDirection.x + (Math.random() - 0.5) * 40;
+                        const newY = newDirection.y + (Math.random() - 0.5) * 30;
                         
                         // Ensure minimum distance from current position
                         const currentDistance = Math.sqrt((newX - buttonPosition.x) ** 2 + (newY - buttonPosition.y) ** 2);
-                        const minMoveDistance = 120;
+                        const minMoveDistance = 80; // Reduced minimum movement
                         
                         let finalNewX = newX;
                         let finalNewY = newY;
@@ -338,14 +356,11 @@ export default function Contact() {
                           finalNewY = buttonPosition.y + (newY - buttonPosition.y) * scale;
                         }
                         
-                        setButtonPosition({ x: finalNewX, y: finalNewY });
+                        // Clamp to form boundaries - more upward space, less downward
+                        finalNewX = Math.max(-150, Math.min(150, finalNewX));
+                        finalNewY = Math.max(-90, Math.min(35, finalNewY));
                         
-                        // Set new timeout for 3 seconds
-                        timeoutRef.current = setTimeout(() => {
-                          setButtonPosition({ x: 0, y: 0 });
-                          setHasMoved(false);
-                          timeoutRef.current = null;
-                        }, 3000);
+                        setButtonPosition({ x: finalNewX, y: finalNewY });
                       }
                     }}
                     className={`px-8 py-3 font-medium rounded-xs focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-100 dark:focus:ring-offset-gray-900 transition-all duration-300 ${
