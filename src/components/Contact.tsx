@@ -13,7 +13,10 @@ export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [captchaValue, setCaptchaValue] = useState<string | null>(null);
-  const [isHoveringSendButton, setIsHoveringSendButton] = useState(false);
+
+  const [buttonPosition, setButtonPosition] = useState({ x: 0, y: 0 });
+  const [hasMoved, setHasMoved] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   
   const SERVICE_ID = import.meta.env.VITE_SERVICE_ID;
@@ -26,10 +29,30 @@ export default function Contact() {
     setCaptchaValue(value);
   };
 
-  // Reset captcha when language or theme changes
+  // Reset captcha and button position when language or theme changes
   useEffect(() => {
     setCaptchaValue(null);
+    setButtonPosition({ x: 0, y: 0 });
+    setHasMoved(false);
   }, [i18n.language, resolvedTheme]);
+
+  // Button runaway logic - escape horizontally on hover over original position
+  const handleButtonAreaHover = () => {
+    if (!captchaValue) {
+      // Always move button to a new random position when hovered
+      const moveDirection = Math.random() > 0.5 ? -1 : 1;
+      const newX = moveDirection * (200 + Math.random() * 100); // Random distance between 200-300px
+      setButtonPosition({ x: newX, y: 0 });
+      setHasMoved(true);
+    }
+  };
+
+  const handleButtonAreaLeave = () => {
+    // Reset moved state when mouse leaves the entire area
+    setHasMoved(false);
+    setButtonPosition({ x: 0, y: 0 });
+  };
+
 
   const sendEmail = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -59,6 +82,9 @@ export default function Contact() {
           if (form.current) {
             form.current.reset();
           }
+          // Reset button position and states
+          setButtonPosition({ x: 0, y: 0 });
+          setHasMoved(false);
           // Reset status after 5 seconds
           setTimeout(() => setSubmitStatus('idle'), 5000);
         },
@@ -131,13 +157,13 @@ export default function Contact() {
             <div className="flex flex-row">
               <motion.div
                 animate={{
-                  rotate: !captchaValue && isHoveringSendButton ? [0, 2, -2, 0] : 0
+                  rotate: !captchaValue && hasMoved ? [0, 2, -2, 0] : 0
                 }}
                 transition={{
                   duration: 0.3,
                   ease: "easeInOut"
                 }}
-                
+
               >
                 <ReCAPTCHA
                   key={`${i18n.language}-${resolvedTheme}`}
@@ -151,7 +177,7 @@ export default function Contact() {
               </motion.div>
               <motion.div
                 animate={{
-                  x: !captchaValue && isHoveringSendButton ? [0, 10, -10, 0] : 0  //shake left and right
+                  x: !captchaValue && hasMoved ? [0, 10, -10, 0] : 0  //shake left and right
                 }}
                 transition={{
                   duration: 0.5,
@@ -159,8 +185,8 @@ export default function Contact() {
                 }}
                 className="flex items-center justify-start"
               >
-                <ArrowLeft className={`w-8 h-8 ${!captchaValue && isHoveringSendButton ? 'text-red-500' : 'text-transparent'}`} />
-                <p className={`${!captchaValue && isHoveringSendButton ? 'text-red-500' : 'text-transparent'}`}>{t("please-verify")}</p>
+                <ArrowLeft className={`w-8 h-8 ${!captchaValue && hasMoved ? 'text-red-500' : 'text-transparent'}`} />
+                <p className={`${!captchaValue && hasMoved ? 'text-red-500' : 'text-transparent'}`}>{t("please-verify")}</p>
               </motion.div>
             </div>
             
@@ -190,48 +216,59 @@ export default function Contact() {
             )}
             
             <div className="flex justify-center">
-              
-              <button
-                type="submit"
-                disabled={isSubmitting/* || !captchaValue */ }
-                onMouseEnter={() => {
-                  //console.log('Hovering send button, captcha value:', captchaValue, 'isSubmitting:', isSubmitting);
-                  setIsHoveringSendButton(true);
-                }}
-                onMouseLeave={() => {
-                  //console.log('Left send button');
-                  setIsHoveringSendButton(false);
-                }}
-                className={`px-8 py-3 font-medium rounded-xs focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-100 dark:focus:ring-offset-gray-900 transition-all duration-300 ${
-                  isSubmitting
-                    ? 'bg-gray-400 dark:bg-gray-600 text-white cursor-not-allowed'
-                    : captchaValue ? 'bg-blue-500 text-white hover:bg-blue-600 transform hover:scale-105 cursor-pointer' : 'bg-gray-400 dark:bg-gray-600 text-white cursor-not-allowed'
-                }`}
+              <div
+                className="relative p-12"
+                onMouseEnter={handleButtonAreaHover}
+                onMouseLeave={handleButtonAreaLeave}
               >
-                {isSubmitting ? (
-                  <div className="flex items-center gap-2">
-                    <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
-                      <circle
-                        className="opacity-25"
-                        cx="12"
-                        cy="12"
-                        r="10"
-                        stroke="currentColor"
-                        strokeWidth="4"
-                        fill="none"
-                      />
-                      <path
-                        className="opacity-75"
-                        fill="currentColor"
-                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                      />
-                    </svg>
-                    {t("sending")}
-                  </div>
-                ) : (
-                  t("send")
-                )}
-              </button>
+                <motion.div
+                  animate={{
+                    x: buttonPosition.x,
+                    y: buttonPosition.y,
+                  }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 700,
+                    damping: 20,
+                    duration: 0.15
+                  }}
+                >
+                  <button
+                    ref={buttonRef}
+                    type="submit"
+                    disabled={isSubmitting/* || !captchaValue */ }
+                    className={`px-8 py-3 font-medium rounded-xs focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-100 dark:focus:ring-offset-gray-900 transition-all duration-300 ${
+                      isSubmitting
+                        ? 'bg-gray-400 dark:bg-gray-600 text-white cursor-not-allowed'
+                        : 'bg-blue-500 text-white hover:bg-blue-600 transform hover:scale-105 cursor-pointer'
+                    }`}
+                  >
+                  {isSubmitting ? (
+                    <div className="flex items-center gap-2">
+                      <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
+                        <circle
+                          className="opacity-25"
+                          cx="12"
+                          cy="12"
+                          r="10"
+                          stroke="currentColor"
+                          strokeWidth="4"
+                          fill="none"
+                        />
+                        <path
+                          className="opacity-75"
+                          fill="currentColor"
+                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                        />
+                      </svg>
+                      {t("sending")}
+                    </div>
+                  ) : (
+                    t("send")
+                  )}
+                  </button>
+                </motion.div>
+              </div>
             </div>
           </form>
         </motion.div>
