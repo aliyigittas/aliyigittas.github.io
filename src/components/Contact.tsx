@@ -1,17 +1,32 @@
 import emailjs from "@emailjs/browser";
 import { motion } from "framer-motion";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import ReCAPTCHA from "react-google-recaptcha";
+import { useTheme } from "../context/theme-context";
 
 export default function Contact() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const { resolvedTheme } = useTheme();
   const form = useRef<HTMLFormElement>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [captchaValue, setCaptchaValue] = useState<string | null>(null);
   
   const SERVICE_ID = import.meta.env.VITE_SERVICE_ID;
   const TEMPLATE_ID = import.meta.env.VITE_TEMPLATE_ID;
   const PUBLIC_KEY = import.meta.env.VITE_PUBLIC_KEY;
+  const RECAPTCHA_SITE_KEY = import.meta.env.VITE_GOOGLE_RECAPTCHA_SITE_KEY;
+
+  const handleCaptcha = (value: string | null) => {
+    console.log("Captcha value:", value);
+    setCaptchaValue(value);
+  };
+
+  // Reset captcha when language or theme changes
+  useEffect(() => {
+    setCaptchaValue(null);
+  }, [i18n.language, resolvedTheme]);
 
   const sendEmail = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -27,6 +42,7 @@ export default function Contact() {
           name: form.current?.user_name.value,
           email: form.current?.user_email.value,
           message: form.current?.message.value,
+          'g-recaptcha-response': captchaValue,
         },
         {
           publicKey: PUBLIC_KEY,
@@ -78,7 +94,7 @@ export default function Contact() {
                 type="text"
                 name="user_name"
                 required
-                className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xs bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xs bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 placeholder:text-gray-400 dark:placeholder:text-gray-600"
                 placeholder={t("name")}
               />
             </div>
@@ -91,7 +107,7 @@ export default function Contact() {
                 type="email"
                 name="user_email"
                 required
-                className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xs bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xs bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 placeholder:text-gray-400 dark:placeholder:text-gray-600"
                 placeholder={t("email")}
               />
             </div>
@@ -101,11 +117,23 @@ export default function Contact() {
                 {t("message")}
               </label>
               <textarea
+                rows={5}
                 name="message"
                 required
-                rows={5}
-                className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xs bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 resize-none"
+                className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xs bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 resize-none placeholder:text-gray-400 dark:placeholder:text-gray-600"
                 placeholder={t("message")}
+              />
+            </div>
+
+            <div>
+              <ReCAPTCHA
+                key={`${i18n.language}-${resolvedTheme}`}
+                sitekey={RECAPTCHA_SITE_KEY}
+                onChange={handleCaptcha}
+                theme={resolvedTheme}
+                size="normal"
+                type="image"
+                hl={i18n.language}
               />
             </div>
             
@@ -135,13 +163,14 @@ export default function Contact() {
             )}
             
             <div className="flex justify-center">
+              
               <button
                 type="submit"
-                disabled={isSubmitting}
+                disabled={isSubmitting || !captchaValue}
                 className={`px-8 py-3 font-medium rounded-xs focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-100 dark:focus:ring-offset-gray-900 transition-all duration-300 ${
                   isSubmitting
                     ? 'bg-gray-400 dark:bg-gray-600 text-white cursor-not-allowed'
-                    : 'bg-blue-500 text-white hover:bg-blue-600 transform hover:scale-105 cursor-pointer'
+                    : captchaValue ? 'bg-blue-500 text-white hover:bg-blue-600 transform hover:scale-105 cursor-pointer' : 'bg-gray-400 dark:bg-gray-600 text-white cursor-not-allowed'
                 }`}
               >
                 {isSubmitting ? (
