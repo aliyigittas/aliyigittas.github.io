@@ -17,5 +17,14 @@
     "light": "Açık",
     "dark": "Koyu",
     "system": "Sistem",
-    "view-my-experience": "Deneyimlerimi Görüntüle"
+    "view-my-experience": "Deneyimlerimi Görüntüle",
+    "contact": "İletişim",
+    "contact-description": "Sorularınız veya teklifleriniz için aşağıdaki formu doldurarak bana ulaşabilirsiniz.",
+    "name": "Adınız",
+    "email": "Email",
+    "message": "Mesaj",
+    "send": "Gönder",
+    "message-sent": "✅ Mesajınız başarıyla gönderildi.",
+    "message-failed": "❌ Mesaj gönderilemedi. Lütfen tekrar deneyin.",
+    "sending": "Gönderiliyor..."
 }

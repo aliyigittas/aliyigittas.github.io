@@ -17,5 +17,14 @@
     "light": "Light",
     "dark": "Dark",
     "system": "System",
-    "view-my-experience": "View My Experience"
+    "view-my-experience": "View My Experience",
+    "contact": "Contact",
+    "contact-description": "Feel free to contact me for any questions or offers by filling out the form below.",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send",
+    "message-sent": "✅ Message sent successfully.",
+    "message-failed": "❌ Message failed to send. Please try again.",
+    "sending": "Sending..."
 }
