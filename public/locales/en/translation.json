@@ -26,5 +26,6 @@
     "send": "Send",
     "message-sent": "✅ Message sent successfully.",
     "message-failed": "❌ Message failed to send. Please try again.",
-    "sending": "Sending..."
+    "sending": "Sending...",
+    "please-verify": "Please verify you are human"
 }
