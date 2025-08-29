@@ -18,7 +18,10 @@ export default function Contact() {
   const [buttonPosition, setButtonPosition] = useState({ x: 0, y: 0 });
   const [hasMoved, setHasMoved] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [messageLength, setMessageLength] = useState(0);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  
+  const MAX_MESSAGE_LENGTH = 500;
 
   
   const SERVICE_ID = import.meta.env.VITE_SERVICE_ID;
@@ -84,6 +87,7 @@ export default function Contact() {
     setCaptchaValue(null);
     setButtonPosition({ x: 0, y: 0 });
     setHasMoved(false);
+    setMessageLength(0);
   }, [i18n.language, resolvedTheme]);
 
 
@@ -168,6 +172,7 @@ export default function Contact() {
           // Reset button position and states
           setButtonPosition({ x: 0, y: 0 });
           setHasMoved(false);
+          setMessageLength(0);
           
           // 🎉 TRIGGER CONFETTI CELEBRATION! 🎉
           triggerConfetti();
@@ -229,14 +234,32 @@ export default function Contact() {
             </div>
             
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                {t("message")}
-              </label>
+              <div className="flex justify-between items-center mb-2">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                  {t("message")}
+                </label>
+                <span className={`text-sm transition-colors duration-200 ${
+                  messageLength > MAX_MESSAGE_LENGTH 
+                    ? 'text-red-500 font-medium' 
+                    : messageLength > MAX_MESSAGE_LENGTH * 0.8
+                    ? 'text-yellow-500'
+                    : 'text-gray-500 dark:text-gray-400'
+                }`}>
+                  {messageLength > 0 ? `${messageLength}/${MAX_MESSAGE_LENGTH}` : ''}
+                </span>
+              </div>
               <textarea
                 rows={5}
                 name="message"
                 required
-                className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xs bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 resize-none placeholder:text-gray-400 dark:placeholder:text-gray-600"
+                onChange={(e) => setMessageLength(e.target.value.length)}
+                className={`w-full px-4 py-3 border rounded-xs bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-300 resize-none placeholder:text-gray-400 dark:placeholder:text-gray-600 ${
+                  messageLength > MAX_MESSAGE_LENGTH
+                    ? 'border-red-500 focus:ring-red-500'
+                    : messageLength > MAX_MESSAGE_LENGTH * 0.8
+                    ? 'border-yellow-500 focus:ring-yellow-500'
+                    : 'border-gray-300 dark:border-gray-600 focus:ring-blue-500'
+                }`}
                 placeholder={t("message")}
               />
             </div>
@@ -322,7 +345,7 @@ export default function Contact() {
                   <button
                     ref={buttonRef}
                     type="submit"
-                    disabled={isSubmitting/* || !captchaValue */ }
+                    disabled={isSubmitting || messageLength > MAX_MESSAGE_LENGTH}
                     onMouseEnter={() => {
                       // When hovering over the moved button, escape again within bounds!
                       if (hasMoved && !captchaValue) {
@@ -364,7 +387,7 @@ export default function Contact() {
                       }
                     }}
                     className={`px-8 py-3 font-medium rounded-xs focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-100 dark:focus:ring-offset-gray-900 transition-all duration-300 ${
-                      isSubmitting
+                      isSubmitting || messageLength > MAX_MESSAGE_LENGTH
                         ? 'bg-gray-400 dark:bg-gray-600 text-white cursor-not-allowed'
                         : 'bg-blue-500 text-white hover:bg-blue-600 transform hover:scale-105 cursor-pointer'
                     }`}
