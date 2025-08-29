@@ -217,7 +217,7 @@ export default function Contact() {
             
             <div className="flex justify-center">
               <div
-                className="relative p-12"
+                className="relative px-12"
                 onMouseEnter={handleButtonAreaHover}
                 onMouseLeave={handleButtonAreaLeave}
               >
@@ -228,8 +228,8 @@ export default function Contact() {
                   }}
                   transition={{
                     type: "spring",
-                    stiffness: 700,
-                    damping: 20,
+                    stiffness: 600,
+                    damping: 25,
                     duration: 0.15
                   }}
                 >
