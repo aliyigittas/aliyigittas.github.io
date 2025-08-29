@@ -18,6 +18,7 @@ export default function Contact() {
   const [hasMoved, setHasMoved] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const timeoutRef = useRef<number | null>(null);
 
   
   const SERVICE_ID = import.meta.env.VITE_SERVICE_ID;
@@ -45,25 +46,69 @@ export default function Contact() {
   // Reset captcha and button position when language or theme changes
   useEffect(() => {
     setCaptchaValue(null);
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
     setButtonPosition({ x: 0, y: 0 });
     setHasMoved(false);
   }, [i18n.language, resolvedTheme]);
 
-  // Button runaway logic - escape horizontally on hover over original position
+  // Button runaway logic - escape within form boundaries
   const handleButtonAreaHover = () => {
     if (!captchaValue && !isMobile) {
-      // Only move button on desktop/tablet, disable on mobile
-      const moveDirection = Math.random() > 0.5 ? -1 : 1;
-      const newX = moveDirection * (200 + Math.random() * 100); // Random distance between 200-300px
-      setButtonPosition({ x: newX, y: 0 });
+      // Clear any existing timeout
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+        timeoutRef.current = null;
+      }
+      
+      // Guaranteed minimum distance directions
+      const directions = [
+        { x: -200, y: -60 },   // Up-left (larger)
+        { x: 200, y: -60 },    // Up-right (larger)
+        { x: -200, y: 60 },    // Down-left (larger)
+        { x: 200, y: 60 },     // Down-right (larger)
+        { x: -220, y: 0 },     // Left (larger)
+        { x: 220, y: 0 },      // Right (larger)
+        { x: 0, y: -80 },      // Up (larger)
+        { x: 0, y: 80 },       // Down (larger)
+      ];
+      
+      // Randomly select a direction
+      const randomDirection = directions[Math.floor(Math.random() * directions.length)];
+      
+      // Add significant randomness but maintain minimum distance
+      const randomX = randomDirection.x + (Math.random() - 0.5) * 50;
+      const randomY = randomDirection.y + (Math.random() - 0.5) * 40;
+      
+      // Ensure minimum distance from center (at least 150px)
+      const distance = Math.sqrt(randomX * randomX + randomY * randomY);
+      const minDistance = 150;
+      
+      let finalX = randomX;
+      let finalY = randomY;
+      
+      if (distance < minDistance) {
+        const scale = minDistance / distance;
+        finalX = randomX * scale;
+        finalY = randomY * scale;
+      }
+      
+      setButtonPosition({ x: finalX, y: finalY });
       setHasMoved(true);
+      
+      // Set timeout to return to original position after 1 seconds
+      timeoutRef.current = setTimeout(() => {
+        setButtonPosition({ x: 0, y: 0 });
+        setHasMoved(false);
+        timeoutRef.current = null;
+      }, 1000);
     }
   };
 
   const handleButtonAreaLeave = () => {
-    // Reset moved state when mouse leaves the entire area
-    setHasMoved(false);
-    setButtonPosition({ x: 0, y: 0 });
+    // Don't reset when leaving the area - button stays escaped
   };
 
 
@@ -95,7 +140,11 @@ export default function Contact() {
           if (form.current) {
             form.current.reset();
           }
-          // Reset button position and states
+          // Clear timeout and reset button position and states
+          if (timeoutRef.current) {
+            clearTimeout(timeoutRef.current);
+            timeoutRef.current = null;
+          }
           setButtonPosition({ x: 0, y: 0 });
           setHasMoved(false);
           // Reset status after 5 seconds
@@ -125,7 +174,7 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4, delay: 0.1 }}
-          className="w-full max-w-2xl border border-gray-100 dark:border-gray-800 hover:border-blue-500 rounded-xs p-6 bg-gray-100 dark:bg-gray-900 hover:scale-103 transition-all duration-400"
+          className="w-full max-w-2xl border border-gray-100 dark:border-gray-800 hover:border-blue-500 rounded-xs p-6 bg-gray-100 dark:bg-gray-900 hover:scale-103 transition-all duration-400 overflow-hidden relative"
         >
           <form ref={form} onSubmit={sendEmail} className="space-y-6">
             <div>
@@ -230,7 +279,7 @@ export default function Contact() {
             
             <div className="flex justify-center">
               <div
-                className={`relative ${isMobile ? 'p-4' : 'px-12'}`}
+                className={`relative ${isMobile ? 'p-4 overflow-hidden w-full' : 'px-12'}`}
                 onMouseEnter={handleButtonAreaHover}
                 onMouseLeave={handleButtonAreaLeave}
               >
@@ -241,15 +290,64 @@ export default function Contact() {
                   }}
                   transition={{
                     type: "spring",
-                    stiffness: 600,
-                    damping: 25,
-                    duration: 0.15
+                    stiffness: 800,
+                    damping: 20,
+                    duration: 0.1
                   }}
                 >
                   <button
                     ref={buttonRef}
                     type="submit"
                     disabled={isSubmitting/* || !captchaValue */ }
+                    onMouseEnter={() => {
+                      // When hovering over the moved button, escape again within bounds!
+                      if (hasMoved && !captchaValue) {
+                        // Clear existing timeout since user is interacting
+                        if (timeoutRef.current) {
+                          clearTimeout(timeoutRef.current);
+                          timeoutRef.current = null;
+                        }
+                        
+                        // Move to a new position with guaranteed minimum distance
+                        const newDirections = [
+                          { x: -180, y: -70 },
+                          { x: 180, y: -70 },
+                          { x: -180, y: 70 },
+                          { x: 180, y: 70 },
+                          { x: -200, y: 0 },
+                          { x: 200, y: 0 },
+                          { x: 0, y: -90 },
+                          { x: 0, y: 90 },
+                        ];
+                        const newDirection = newDirections[Math.floor(Math.random() * newDirections.length)];
+                        
+                        // Add randomness but ensure minimum distance
+                        const newX = newDirection.x + (Math.random() - 0.5) * 60;
+                        const newY = newDirection.y + (Math.random() - 0.5) * 50;
+                        
+                        // Ensure minimum distance from current position
+                        const currentDistance = Math.sqrt((newX - buttonPosition.x) ** 2 + (newY - buttonPosition.y) ** 2);
+                        const minMoveDistance = 120;
+                        
+                        let finalNewX = newX;
+                        let finalNewY = newY;
+                        
+                        if (currentDistance < minMoveDistance) {
+                          const scale = minMoveDistance / currentDistance;
+                          finalNewX = buttonPosition.x + (newX - buttonPosition.x) * scale;
+                          finalNewY = buttonPosition.y + (newY - buttonPosition.y) * scale;
+                        }
+                        
+                        setButtonPosition({ x: finalNewX, y: finalNewY });
+                        
+                        // Set new timeout for 3 seconds
+                        timeoutRef.current = setTimeout(() => {
+                          setButtonPosition({ x: 0, y: 0 });
+                          setHasMoved(false);
+                          timeoutRef.current = null;
+                        }, 3000);
+                      }
+                    }}
                     className={`px-8 py-3 font-medium rounded-xs focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-100 dark:focus:ring-offset-gray-900 transition-all duration-300 ${
                       isSubmitting
                         ? 'bg-gray-400 dark:bg-gray-600 text-white cursor-not-allowed'
