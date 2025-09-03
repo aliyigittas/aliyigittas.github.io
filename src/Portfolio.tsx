@@ -10,6 +10,7 @@ import { ArrowDown } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import i18n from "./i18n";
 
 const Portfolio = () => {
   const { t } = useTranslation();
@@ -22,6 +23,15 @@ const Portfolio = () => {
       setCurrentSection(sectionId);
     }
   };
+  
+  useEffect(() => {
+    if (window.location.pathname === '/tr') {
+      i18n.changeLanguage('tr');
+    } else {
+      i18n.changeLanguage('en');
+    }
+  },[]);
+  
 
   // Update currentSection based on scroll position, so nav highlighting works.
   useEffect(() => {
@@ -46,7 +56,7 @@ const Portfolio = () => {
   }, []);
 
   return (
-    <main className="bg-white dark:bg-black text-black dark:text-white min-h-screen transition-colors">
+    <main className="bg-gray-50 dark:bg-gray-950 text-black dark:text-white min-h-screen transition-colors">
       <Topbar 
         onSectionChange={scrollToSection} 
         currentSection={currentSection} 

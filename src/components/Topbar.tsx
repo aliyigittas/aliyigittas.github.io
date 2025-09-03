@@ -271,7 +271,16 @@ const Topbar = ({ onSectionChange, currentSection }: TopbarProps) => {
             {languages.map((languageOption) => (
               <button
                 key={languageOption.id}
-                onClick={() => i18n.changeLanguage(languageOption.id)}
+                onClick={() => {
+                  i18n.changeLanguage(languageOption.id)
+                  if (languageOption.id === 'tr') {
+                    //replace the current url with /tr without reloading the page
+                    window.history.replaceState(null, '', '/tr');
+                  } else {
+                    //replace the current url with / without reloading the page
+                    window.history.replaceState(null, '', '/');
+                  }
+                }}
                 className={`flex items-center ${
                   isMobile ? "gap-2 px-3 py-2" : "gap-1.5 px-4 py-2.5"
                 } text-sm rounded-full transition-all flex-1 justify-center cursor-pointer relative z-10 ${
