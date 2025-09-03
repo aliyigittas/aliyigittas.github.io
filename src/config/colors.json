@@ -1,0 +1,117 @@
+{
+  "themes": {
+    "blue": {
+      "name": "Mavi",
+      "nameEn": "Blue",
+      "primary": {
+        "light": "#3B82F6",
+        "dark": "#2B7FFF"
+      },
+      "primaryHover": {
+        "light": "#2563EB",
+        "dark": "#3B82F6"
+      },
+      "primaryFocus": {
+        "light": "#3B82F6",
+        "dark": "#2B7FFF"
+      }
+    },
+    "green": {
+      "name": "Yeşil",
+      "nameEn": "Green",
+      "primary": {
+        "light": "#059669",
+        "dark": "#10B981"
+      },
+      "primaryHover": {
+        "light": "#047857",
+        "dark": "#059669"
+      },
+      "primaryFocus": {
+        "light": "#059669",
+        "dark": "#10B981"
+      }
+    },
+    "purple": {
+      "name": "Mor",
+      "nameEn": "Purple",
+      "primary": {
+        "light": "#8B5CF6",
+        "dark": "#A78BFA"
+      },
+      "primaryHover": {
+        "light": "#7C3AED",
+        "dark": "#8B5CF6"
+      },
+      "primaryFocus": {
+        "light": "#8B5CF6",
+        "dark": "#A78BFA"
+      }
+    },
+    "red": {
+      "name": "Kırmızı",
+      "nameEn": "Red",
+      "primary": {
+        "light": "#DC2626",
+        "dark": "#EF4444"
+      },
+      "primaryHover": {
+        "light": "#B91C1C",
+        "dark": "#DC2626"
+      },
+      "primaryFocus": {
+        "light": "#DC2626",
+        "dark": "#EF4444"
+      }
+    },
+    "orange": {
+      "name": "Turuncu",
+      "nameEn": "Orange",
+      "primary": {
+        "light": "#F59E0B",
+        "dark": "#FBBF24"
+      },
+      "primaryHover": {
+        "light": "#D97706",
+        "dark": "#F59E0B"
+      },
+      "primaryFocus": {
+        "light": "#F59E0B",
+        "dark": "#FBBF24"
+      }
+    },
+    "pink": {
+      "name": "Pembe",
+      "nameEn": "Pink",
+      "primary": {
+        "light": "#EC4899",
+        "dark": "#F472B6"
+      },
+      "primaryHover": {
+        "light": "#DB2777",
+        "dark": "#EC4899"
+      },
+      "primaryFocus": {
+        "light": "#EC4899",
+        "dark": "#F472B6"
+      }
+    },
+    "gray": {
+      "name": "Gri",
+      "nameEn": "Gray",
+      "primary": {
+        "light": "#374151",
+        "dark": "#6B7280"
+      },
+      "primaryHover": {
+        "light": "#1F2937",
+        "dark": "#374151"
+      },
+      "primaryFocus": {
+        "light": "#374151",
+        "dark": "#6B7280"
+      }
+    }
+  },
+  "defaultTheme": "blue"
+}

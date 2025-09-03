@@ -11,7 +11,7 @@ function Experiences() {
   const experiences = i18n.language === "en" ? experiencesEn : experiencesTr;
   return (
     <section id="experience" className="px-4 py-12 ">
-      <h3 className="text-4xl text-center mb-6 text-blue-500">{t("experience")}</h3>
+      <h3 className="text-4xl text-center mb-6 text-primary">{t("experience")}</h3>
       <p className="text-center text-gray-600 dark:text-gray-400 mb-12">
         {t("experience-description")}
       </p>
@@ -23,7 +23,7 @@ function Experiences() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: i * 0.1 }}
-            className="border border-gray-100 dark:border-gray-800 hover:border-blue-500 rounded-xs p-6 bg-gray-100 dark:bg-gray-900 hover:scale-103 transition-all duration-400"
+            className="border border-gray-100 dark:border-gray-800 hover:border-primary rounded-xs p-6 bg-gray-100 dark:bg-gray-900 hover:scale-103 transition-all duration-400"
           >
             <div className="flex flex-row gap-2 items-center">
               <h4 className="text-xl font-mono font-bold">{job.title}</h4>

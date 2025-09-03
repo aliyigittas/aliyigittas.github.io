@@ -9,6 +9,7 @@ import { motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Contact from "./components/Contact";
+import Footer from "./components/Footer";
 
 const Portfolio = () => {
   const { t } = useTranslation();
@@ -56,7 +57,7 @@ const Portfolio = () => {
           <div className="flex justify-end md:justify-center pr-4 md:pr-0 mb-4 sticky bottom-8">
             <motion.button
               onClick={() => scrollToSection("experience")}
-              className="bg-blue-500 text-white px-2 md:px-4 py-2 rounded-xs flex flex-row items-center gap-1 md:gap-2 cursor-pointer"
+              className="bg-primary bg-primary-hover text-white px-2 md:px-4 py-2 rounded-xs flex flex-row items-center gap-1 md:gap-2 cursor-pointer"
               animate={{ y: [0, -10, 0, -10, 0] }}
               transition={{
                 duration: 4,
@@ -87,6 +88,7 @@ const Portfolio = () => {
         <section id="contact">
           <Contact />
         </section>
+        <Footer />
       </div>
     </main>
   );

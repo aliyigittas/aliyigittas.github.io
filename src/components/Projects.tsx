@@ -11,7 +11,7 @@ function Projects() {
   const projects = i18n.language === "en" ? projectsEn : projectsTr;
   return (
     <section id="projects" className="px-4 py-12 max-w-7xl mx-auto">
-      <h3 className="text-4xl text-center mb-6 text-blue-500">
+      <h3 className="text-4xl text-center mb-6 text-primary">
         {t("featured-projects")}
       </h3>
       <p className="text-center text-gray-600 dark:text-gray-400 mb-12">
@@ -29,7 +29,7 @@ function Projects() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: i * 0.1 }}
-            className="border border-gray-100 dark:border-gray-800 hover:border-blue-500 rounded-xs p-6 bg-gray-100 dark:bg-gray-900 hover:scale-103 transition-all duration-400"
+            className="border border-gray-100 dark:border-gray-800 hover:border-primary rounded-xs p-6 bg-gray-100 dark:bg-gray-900 hover:scale-103 transition-all duration-400"
           >
             <div className="flex flex-col xl:flex-row gap-4">
               <div className="flex flex-col justify-between flex-1 order-last xl:order-1">
@@ -108,7 +108,7 @@ function Projects() {
             href="https://github.com/aliyigittas?tab=repositories"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex flex-row gap-2 items-center w-fit hover:text-blue-500 hover:scale-105 transition-all duration-400"
+            className="flex flex-row gap-2 items-center w-fit hover:text-primary hover:scale-105 transition-all duration-400"
           >
           <p className="italic text-sm text-gray-500 dark:text-gray-400">
             {t("view-all-projects")}

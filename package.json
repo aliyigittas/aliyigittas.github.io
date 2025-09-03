@@ -12,7 +12,10 @@
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
+    "@appletosolutions/reactbits": "^1.0.3",
     "@emailjs/browser": "^4.4.1",
+    "@react-three/drei": "^10.7.4",
+    "@react-three/fiber": "^9.3.0",
     "@tailwindcss/vite": "^4.1.10",
     "bootstrap-icons": "^1.13.1",
     "canvas-confetti": "^1.9.3",
@@ -20,12 +23,15 @@
     "i18next": "^25.2.1",
     "i18next-browser-languagedetector": "^8.2.0",
     "i18next-http-backend": "^3.0.2",
+    "liquid-glass-react": "^1.1.1",
     "lucide-react": "^0.514.0",
+    "maath": "^0.10.8",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-google-recaptcha": "^3.1.0",
     "react-i18next": "^15.5.3",
-    "tailwindcss": "^4.1.10"
+    "tailwindcss": "^4.1.10",
+    "three": "^0.167.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.25.0",
@@ -33,6 +39,7 @@
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
     "@types/react-google-recaptcha": "^2.1.9",
+    "@types/three": "^0.179.0",
     "@vitejs/plugin-react": "^4.4.1",
     "eslint": "^9.25.0",
     "eslint-plugin-react-hooks": "^5.2.0",

@@ -10,6 +10,7 @@ import {
   Smartphone,
 } from "lucide-react";
 import { useTheme } from "../context/theme-context";
+import { useColor } from "../context/color-context";
 import { useTranslation } from "react-i18next";
 import i18n from "../i18n";
 
@@ -21,6 +22,7 @@ interface TopbarProps {
 const Topbar = ({ onSectionChange, currentSection }: TopbarProps) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { theme, setTheme } = useTheme();
+  const { colorTheme, setColorTheme, availableThemes } = useColor();
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const settingsRef = useRef<HTMLDivElement>(null);
   const settingsButtonRef = useRef<HTMLButtonElement>(null);
@@ -107,13 +109,13 @@ const Topbar = ({ onSectionChange, currentSection }: TopbarProps) => {
           onClick={() => {
             handleSectionClick(section.id);
           }}
-          className={`relative text-base font-semibold text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer`}
+          className={`relative text-base font-semibold text-gray-700 dark:text-gray-300 hover:text-primary transition-colors cursor-pointer`}
         >
           {section.label}
           {currentSection === section.id && (
             <motion.div
               layoutId="underline"
-              className="absolute -bottom-1 left-0 w-full h-0.5 bg-blue-500 rounded-full"
+              className="absolute -bottom-1 left-0 w-full h-0.5 bg-primary rounded-full"
               transition={{ type: "spring", stiffness: 500, damping: 30 }}
             />
           )}
@@ -130,7 +132,7 @@ const Topbar = ({ onSectionChange, currentSection }: TopbarProps) => {
           onClick={() => {
             handleSectionClick(section.id);
           }}
-          className={`text-left w-full text-base font-semibold text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer`}
+          className={`text-left w-full text-base font-semibold text-gray-700 dark:text-gray-300 hover:text-primary transition-colors cursor-pointer`}
         >
           {section.label}
         </button>
@@ -290,6 +292,43 @@ const Topbar = ({ onSectionChange, currentSection }: TopbarProps) => {
     );
   };
 
+  const ColorPicker = ({ isMobile = false }: { isMobile?: boolean }) => {
+    return (
+      <div
+        className="space-y-3"
+        onMouseDown={(e) => e.stopPropagation()}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">
+          {t("color")}
+        </p>
+        <div className={`grid ${isMobile ? 'grid-cols-7' : 'grid-cols-7'} gap-2`}>
+          {availableThemes.map((theme) => (
+            <button
+              key={theme.id}
+              onClick={() => setColorTheme(theme.id)}
+              className={`relative w-8 h-8 rounded-full border-2 transition-all duration-200 hover:scale-110 ${
+                colorTheme === theme.id 
+                  ? 'border-gray-800 dark:border-gray-200 shadow-lg' 
+                  : 'border-gray-300 dark:border-gray-600 hover:border-gray-400 dark:hover:border-gray-500'
+              }`}
+              style={{ 
+                backgroundColor: theme.primary.light 
+              }}
+              title={i18n.language === 'tr' ? theme.name : theme.nameEn}
+            >
+              {colorTheme === theme.id && (
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="w-2 h-2 bg-white rounded-full shadow-sm" />
+                </div>
+              )}
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  };
+
   return (
     <AnimatePresence>
       <motion.nav
@@ -316,7 +355,7 @@ const Topbar = ({ onSectionChange, currentSection }: TopbarProps) => {
 
               {/* Name (Mobile) */}
               <p
-                className="lg:hidden mx-auto font-bold text-lg text-gray-800 dark:text-gray-200 cursor-pointer transition-colors hover:text-blue-600 dark:hover:text-blue-400"
+                className="lg:hidden mx-auto font-bold text-lg text-gray-800 dark:text-gray-200 cursor-pointer transition-colors hover:text-primary"
                 onClick={() => handleSectionClick("profile")}
               >
                 Ali Taş
@@ -326,7 +365,7 @@ const Topbar = ({ onSectionChange, currentSection }: TopbarProps) => {
             {/* Center - Name (Desktop) + NavLinks */}
             <div className="hidden lg:flex items-center space-x-12 justify-start flex-1">
               <p
-                className="text-lg font-bold text-gray-800 dark:text-gray-200 cursor-pointer transition-colors hover:text-blue-600 dark:hover:text-blue-400"
+                className="text-lg font-bold text-gray-800 dark:text-gray-200 cursor-pointer transition-colors hover:text-primary"
                 onClick={() => handleSectionClick("profile")}
               >
                 Ali Taş
@@ -390,6 +429,7 @@ const Topbar = ({ onSectionChange, currentSection }: TopbarProps) => {
               <div className="px-4 py-3 flex flex-col gap-3">
                 <ThemeToggleSlider isMobile={true} />
                 <LanguageToggleSlider isMobile={true} />
+                <ColorPicker isMobile={true} />
               </div>
             </motion.div>
           )}
@@ -414,6 +454,11 @@ const Topbar = ({ onSectionChange, currentSection }: TopbarProps) => {
               <div className="w-fit">
                 <div className="px-5 py-4">
                   <LanguageToggleSlider isMobile={false} />
+                </div>
+              </div>
+              <div className="w-fit">
+                <div className="px-5 py-4">
+                  <ColorPicker isMobile={false} />
                 </div>
               </div>
             </div>

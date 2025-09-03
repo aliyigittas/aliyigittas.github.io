@@ -192,7 +192,7 @@ export default function Contact() {
 
   return (
     <section className="px-4 py-12 max-w-7xl mx-auto" id="contact">
-      <h3 className="text-4xl text-center mb-6 text-blue-500">
+      <h3 className="text-4xl text-center mb-6 text-primary">
         {t("contact")}
       </h3>
       <p className="text-center text-gray-600 dark:text-gray-400 mb-12">
@@ -204,7 +204,7 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4, delay: 0.1 }}
-          className="w-full max-w-2xl border border-gray-100 dark:border-gray-800 hover:border-blue-500 rounded-xs p-6 bg-gray-100 dark:bg-gray-900 hover:scale-103 transition-all duration-400 overflow-hidden relative"
+          className="w-full max-w-2xl border border-gray-100 dark:border-gray-800 hover:border-primary rounded-xs p-6 bg-gray-100 dark:bg-gray-900 hover:scale-103 transition-all duration-400 overflow-hidden relative"
         >
           <form ref={form} onSubmit={sendEmail} className="space-y-6">
             <div>
@@ -215,7 +215,7 @@ export default function Contact() {
                 type="text"
                 name="user_name"
                 required
-                className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xs bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 placeholder:text-gray-400 dark:placeholder:text-gray-600"
+                className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xs bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300 placeholder:text-gray-400 dark:placeholder:text-gray-600"
                 placeholder={t("name")}
               />
             </div>
@@ -228,7 +228,7 @@ export default function Contact() {
                 type="email"
                 name="user_email"
                 required
-                className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xs bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 placeholder:text-gray-400 dark:placeholder:text-gray-600"
+                className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xs bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300 placeholder:text-gray-400 dark:placeholder:text-gray-600"
                 placeholder={t("email")}
               />
             </div>
@@ -258,7 +258,7 @@ export default function Contact() {
                     ? 'border-red-500 focus:ring-red-500'
                     : messageLength > MAX_MESSAGE_LENGTH * 0.8
                     ? 'border-yellow-500 focus:ring-yellow-500'
-                    : 'border-gray-300 dark:border-gray-600 focus:ring-blue-500'
+                    : 'border-gray-300 dark:border-gray-600 focus:ring-primary'
                 }`}
                 placeholder={t("message")}
               />
@@ -386,10 +386,10 @@ export default function Contact() {
                         setButtonPosition({ x: finalNewX, y: finalNewY });
                       }
                     }}
-                    className={`px-8 py-3 font-medium rounded-xs focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-100 dark:focus:ring-offset-gray-900 transition-all duration-300 ${
+                    className={`px-8 py-3 font-medium rounded-xs focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-gray-100 dark:focus:ring-offset-gray-900 transition-all duration-300 ${
                       isSubmitting || messageLength > MAX_MESSAGE_LENGTH
                         ? 'bg-gray-400 dark:bg-gray-600 text-white cursor-not-allowed'
-                        : 'bg-blue-500 text-white hover:bg-blue-600 transform hover:scale-105 cursor-pointer'
+                        : 'bg-primary text-white bg-primary-hover transform hover:scale-105 cursor-pointer'
                     }`}
                   >
                   {isSubmitting ? (

@@ -79,7 +79,7 @@ function ProfileInfo() {
         transition={{ delay: 0.2 }}
         className="text-4xl sm:text-6xl font-mono transition-all duration-300 ease-in-out"
       >
-        {t("greeting")} <span className="text-blue-500 relative">
+        {t("greeting")} <span className="text-primary relative">
           {displayedName.slice(0, profile.name.length)}
           <span className={`absolute ${showCursor ? 'opacity-100' : 'opacity-0'} transition-opacity duration-100`}>|</span>
         </span><span className="relative">
