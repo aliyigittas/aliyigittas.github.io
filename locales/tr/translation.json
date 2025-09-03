@@ -27,5 +27,7 @@
     "message-sent": "✅ Mesajınız başarıyla gönderildi.",
     "message-failed": "❌ Mesaj gönderilemedi. Lütfen tekrar deneyin.",
     "sending": "Gönderiliyor...",
-    "please-verify": "Lütfen insan olduğunuzu doğrulayın"
+    "please-verify": "Lütfen insan olduğunuzu doğrulayın",
+    "color": "Renk",
+    "footer": "2025 Ali Taş."
 }

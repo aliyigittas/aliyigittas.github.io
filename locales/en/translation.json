@@ -27,5 +27,7 @@
     "message-sent": "✅ Message sent successfully.",
     "message-failed": "❌ Message failed to send. Please try again.",
     "sending": "Sending...",
-    "please-verify": "Please verify you are human"
+    "please-verify": "Please verify you are human",
+    "color": "Color",
+    "footer": "Made with ❤️ by Ali Taş."
 }
