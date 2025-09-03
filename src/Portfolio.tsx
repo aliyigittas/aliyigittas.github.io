@@ -25,12 +25,33 @@ const Portfolio = () => {
   };
   
   useEffect(() => {
-    if (window.location.pathname === '/tr') {
+    // URL parametresinden dil bilgisini al
+    const urlParams = new URLSearchParams(window.location.search);
+    const langParam = urlParams.get('lang');
+    
+    if (langParam === 'tr') {
       i18n.changeLanguage('tr');
     } else {
       i18n.changeLanguage('en');
     }
-  },[]);
+  }, []);
+
+  // URL değişikliklerini dinle (browser back/forward butonları için)
+  useEffect(() => {
+    const handlePopState = () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const langParam = urlParams.get('lang');
+      
+      if (langParam === 'tr') {
+        i18n.changeLanguage('tr');
+      } else {
+        i18n.changeLanguage('en');
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
   
 
   // Update currentSection based on scroll position, so nav highlighting works.

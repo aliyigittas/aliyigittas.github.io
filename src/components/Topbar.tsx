@@ -39,6 +39,7 @@ const Topbar = ({ onSectionChange, currentSection }: TopbarProps) => {
 
   useEffect(() => {
     handleSectionClick("profile");
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Close settings when clicking outside OR when the user scrolls away.
@@ -272,14 +273,18 @@ const Topbar = ({ onSectionChange, currentSection }: TopbarProps) => {
               <button
                 key={languageOption.id}
                 onClick={() => {
-                  i18n.changeLanguage(languageOption.id)
+                  i18n.changeLanguage(languageOption.id);
+                  
+                  // URL parametresini güncelle
+                  const url = new URL(window.location.href);
                   if (languageOption.id === 'tr') {
-                    //replace the current url with /tr without reloading the page
-                    window.history.replaceState(null, '', '/tr');
+                    url.searchParams.set('lang', 'tr');
                   } else {
-                    //replace the current url with / without reloading the page
-                    window.history.replaceState(null, '', '/');
+                    url.searchParams.delete('lang'); // İngilizce için parametreyi kaldır
                   }
+                  
+                  // URL'i güncelle (sayfa yeniden yüklenmeden)
+                  window.history.pushState(null, '', url.toString());
                 }}
                 className={`flex items-center ${
                   isMobile ? "gap-2 px-3 py-2" : "gap-1.5 px-4 py-2.5"
