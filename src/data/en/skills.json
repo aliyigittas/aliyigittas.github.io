@@ -166,6 +166,14 @@
             {
                 "name": "Home Assistant",
                 "icon": "/technologies/homeassistant.svg"
+            },
+            {
+                "name": "Raspberry Pi OS",
+                "icon": "/technologies/raspberry.svg"
+            },
+            {
+                "name": "Asahi Linux",
+                "icon": "/technologies/asahi.svg"
             }
         ]
     }
