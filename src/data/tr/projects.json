@@ -1,5 +1,25 @@
 [
     {
+        "name": "Greendeks Agentic RAG System",
+        "description": "Agentic RAG sistemini kullanarak Greendeks'in sürdürülebilirlik sorularına cevap verebilen bir sistem.",
+        "technologies": [
+            { "name": "Python", "icon": "/technologies/python.svg" },
+            { "name": "FastAPI", "icon": "/technologies/fastapi.svg" },
+            { "name": "React", "icon": "/technologies/reactjs.svg" },
+            { "name": "TypeScript", "icon": "/technologies/typescript.svg" },
+            { "name": "Vite", "icon": "/technologies/vite.svg" },
+            { "name": "TailwindCSS", "icon": "/technologies/tailwindcss.svg" }
+        ],
+        "githubLink": "",
+        "images": [
+            "/projects/greendeks/1.jpeg"
+        ],
+        "details": [
+            "ESG temelli raporlarla Greendeks sürdürülebilirlik sorularını yanıtlayan agentic RAG sistemi geliştirdik.",
+            "Kredi Kayıt Bürosu (KKB) tarafından düzenlenen Agentic AI Hackathonu’nda 314 ekip arasından ilk 12’ye seçilerek final sunumu gerçekleştirdik."
+        ]
+    },
+    {
         "name": "CPR Trainer with Multimodal Feedback",
         "description": "Unity ile geliştirilen bir CPR eğiticisi uygulaması.",
         "technologies": [
