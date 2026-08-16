@@ -1,5 +1,25 @@
 [
     {
+      "title": "Junior Software Engineer",
+      "link": "https://themindsite.com/",
+      "company": "Mindsite Teknoloji ve Danışmanlık Aş.",
+      "companyIcon": "/companies/mindsite.png",
+      "location": "İstanbul, Türkiye",
+      "period": "June 2026 - Present",
+      "description": [
+        "Developing web scraping and reverse engineering solutions to collect and validate large-scale e-commerce data from multiple retail platforms.",
+        "Building data pipelines with Python, REST APIs, and SQL to ensure the accuracy and reliability of pricing, product content, and digital shelf analytics."
+      ],
+      "technologies": [
+        { "name": "Python", "icon": "/technologies/python.svg" },
+        { "name": "PostgreSQL", "icon": "/technologies/postgresql.svg" },
+        { "name": "MySQL", "icon": "/technologies/mysql.svg" },
+        { "name": "Git", "icon": "/technologies/git.svg" },
+        { "name": "Docker", "icon": "/technologies/docker.svg" },
+        { "name": "Bash", "icon": "/technologies/bash.svg" }
+      ]
+    },
+    {
       "title": "Software Development Intern",
       "link": "https://www.bordatech.com/",
       "company": "Borda Teknoloji Bilişim Aş.",
